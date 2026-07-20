@@ -36,8 +36,9 @@ and how much does the answer depend on which method you pick?
 3. **All three methods give tighter ranges than the UN.** That gap is a finding
    in itself. The UN's wide band reflects long-run structural uncertainty that
    simple trend models tend to miss.
-4. **The country is entering its demographic dividend.** The dependency ratio
-   falls from 77 to 49, even as the number of older people roughly triples.
+4. **The country is entering its demographic dividend.** The total dependency
+   ratio falls from 77 to about 49, even as old-age dependency roughly triples
+   (5.4 to 17.8 per 100 working-age adults).
 
 ## The data
 
