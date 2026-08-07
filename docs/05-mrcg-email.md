@@ -72,10 +72,11 @@ I would be grateful for your view on any of the following.
    from the sites that I could digitise myself. That alone would improve the
    paper.
 
-The work is public and reproducible. The code is at
-<https://github.com/Balisa50/gambia-population-projection>, every number in the
-attached draft is produced by a named script in it, and the data are downloaded
-at a pinned commit, so anything I claim can be checked directly.
+The work is fully reproducible. Every number in the attached draft is produced
+by a named script, and the data are downloaded at a pinned commit, so anything
+I claim can be checked directly. The repository is private while the work is
+unreviewed, and I would be glad to give you access to it if that would be
+useful.
 
 I should say plainly that this started as a self-directed project and that my
 first two hypotheses were both wrong. I am writing anyway because the question
@@ -92,7 +93,6 @@ Abdoulie Balisa
 BSc Statistics, Kwame Nkrumah University of Science and Technology
 abalisa@st.knust.edu.gh
 [phone number]
-<https://github.com/Balisa50/gambia-population-projection>
 
 ---
 

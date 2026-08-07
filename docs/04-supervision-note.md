@@ -1,7 +1,7 @@
 # Request for research supervision
 
 **Abdoulie Balisa**, BSc Statistics, Level 300, KNUST
-Repository: <https://github.com/Balisa50/gambia-population-projection>
+Repository: `Balisa50/gambia-population-projection` (private; I will add you)
 
 ---
 
@@ -113,7 +113,8 @@ from inside it.
 Supervision of this work towards a journal submission. A draft manuscript is in
 the repository at `paper/gambia-mortality-uncertainty.tex`. Every number above is
 produced by a named script in `src/`, from data fetched at a pinned commit, so
-anything here can be checked directly.
+anything here can be checked directly. The repository is private for now and I
+will add you to it.
 
 I should be straightforward about how the project went. My first two hypotheses
 were wrong and my third explains about a seventh of the effect. The answer came
