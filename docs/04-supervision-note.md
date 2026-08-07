@@ -1,6 +1,6 @@
-# Research supervision request — one page
+# Request for research supervision
 
-**Abdoulie Balisa** · BSc Statistics, Level 300 · KNUST
+**Abdoulie Balisa**, BSc Statistics, Level 300, KNUST
 Repository: <https://github.com/Balisa50/gambia-population-projection>
 
 ---
@@ -9,102 +9,115 @@ Repository: <https://github.com/Balisa50/gambia-population-projection>
 
 Standard mortality models applied to The Gambia produce prediction intervals
 that look implausibly narrow. Classical Lee-Carter, a Bayesian Poisson
-Lee-Carter, and the Li-Lee coherent extension all place life expectancy in 2074
-inside a band three to five years wide. The UN's own hierarchical Bayesian
-method puts it inside a band about twenty years wide.
+Lee-Carter and the Li-Lee coherent extension all place life expectancy in 2074
+inside a band three to five years wide, while the UN hierarchical Bayesian
+method used for World Population Prospects puts it inside a band about twenty
+years wide. All four methods agree on the central estimate to within about two
+years, so the disagreement is entirely about how much confidence the estimate
+deserves.
 
-All four methods agree on the central estimate to within about two years. They
-disagree by a factor of four to six on how confident anyone should be.
-
-For a country with no death registration, which figure a planner should trust is
-not an academic question. So: **where does that discrepancy come from?**
+For a country with no death registration, the difference between those two
+answers has practical consequences for anyone planning schools, clinics or
+pensions. My question is where the discrepancy comes from.
 
 ## What I have built
 
-A complete, reproducible pipeline, all on public data:
+The pipeline is complete and runs end to end on public data.
 
-- period life tables from first principles, reproducing the UN's published 2023
-  life expectancy (65.86) to within 0.001;
-- three mortality models — Lee-Carter by SVD, Bayesian Poisson Lee-Carter in
-  PyMC (converged, max $\hat{R}$ = 1.010), and Li-Lee coherent against a West
-  African reference group;
-- a single-age two-sex cohort-component projection engine, validated by
-  reproducing the UN's published projection from the UN's own inputs to within
-  0.9% out to 2074;
-- an out-of-sample backtest (fit to 1950-2010, predict 2011-2023): mean absolute
-  error 0.65 years, with the truth inside the 95% interval in all 13 held-out
-  years.
+- Period life tables constructed from first principles, reproducing the UN
+  published life expectancy for 2023 (65.86 years) to within 0.001.
+- Three mortality models: Lee-Carter by singular value decomposition, a Bayesian
+  Poisson Lee-Carter in PyMC (converged, maximum $\hat{R}$ = 1.010), and the
+  Li-Lee coherent model fitted against a West African reference group.
+- A single-age, two-sex cohort-component projection engine, validated by
+  reproducing the UN published projection from the UN's own inputs to within
+  0.9% out to 2074.
+- An out-of-sample backtest fitting to 1950-2010 and predicting 2011-2023. Mean
+  absolute error in life expectancy is 0.65 years and the observed value falls
+  inside the 95% interval in all thirteen held-out years.
 
-## What I have found so far
+## What I have found
 
-**1. Re-basing on the 2024 census matters a great deal.** The UN puts The Gambia
-at 2.73M in 2023; the census counted 2.42M, about 13% lower. Re-based, the 2074
-projection falls from the UN's 5.35M to 4.66M (95% interval 4.35-4.98M). Plans
-calibrated to the circulating figures are working from a base that is too high.
+**Re-basing on the 2024 census changes the projection substantially.** The UN
+places The Gambia at 2.73 million in 2023 while the census counted 2.42 million,
+about 13% lower. Re-based on the census, the 2074 projection falls from the UN's
+5.35 million to 4.66 million, with a 95% interval of 4.35 to 4.98 million. Plans
+calibrated to the figures currently in circulation are working from a base that
+is too high.
 
-**2. I tested the obvious explanation for the narrow intervals, and it is
-wrong.** The Gambia's mortality series is a reconstruction, not a record, so the
-natural hypothesis is that reconstruction uncertainty is never propagated. I
-tested it by fitting the identical model to three successive WPP revisions —
-independent re-estimates of the same history — and decomposing the variance.
-Between-reconstruction SD is 0.30-0.58 years against a within-model SD of
-1.54-1.62. Propagating it widens the interval by at most 6%. It cannot explain a
-gap of 400-600%.
+**The obvious explanation for the narrow intervals is wrong.** The Gambian
+mortality series is a reconstruction rather than a record, so the natural
+hypothesis is that the reconstruction's own uncertainty is never propagated into
+the forecast. I tested this by fitting the identical model to three successive
+WPP revisions, which are independent re-estimates of the same history, and
+decomposing the variance. Between-reconstruction standard deviation is 0.30 to
+0.58 years against a within-model standard deviation of 1.54 to 1.62.
+Propagating it widens the interval by at most 6%, which cannot account for a gap
+of 400 to 600%.
 
-**3. I tested the next explanation, and it is also wrong.** Lee-Carter treats
-the drift as constant. Estimated on rolling equal-length windows it moves from
--1.06 to -1.61 per year, which looks like instability — but that variation
-(SD 0.185) is no larger than the standard error within a single window (0.214).
-Ratio 0.9. Consistent with a constant plus noise.
+**The second explanation is also wrong.** Lee-Carter treats the drift as
+constant. Estimated on rolling equal-length windows it moves from -1.06 to -1.61
+per year, which appears to be instability, but that variation has a standard
+deviation of 0.185 against a within-window standard error of 0.214. The ratio is
+0.9, which is what a constant drift plus sampling noise would produce.
 
-**4. A tension worth naming.** The three revisions agree closely with each other
-while all sitting 13% above the census. Mutual consistency between
-reconstructions is not evidence that they are accurate.
+**There is a tension worth naming.** The three revisions agree closely with one
+another while all sitting 13% above the census. Agreement between reconstructions
+is therefore not evidence that any of them is accurate.
 
-**5. The third explanation is real but small.** A random walk has no asymptote,
-while the UN's method carries uncertainty about a long-run ceiling. That
-predicts the gap should *grow* with horizon. It does — but only 1.27-fold over
-fifty years, while the gap is already 4.1-fold at one year out, where no ceiling
-can matter yet. Horizon explains about 14% of the discrepancy.
+**The third explanation is real but small.** A random walk has no asymptote,
+whereas the UN method carries uncertainty about a long-run ceiling, which
+predicts that the gap should widen with the forecast horizon. It does widen, but
+only by a factor of 1.27 over fifty years, while the gap is already 4.1-fold one
+year out, where no ceiling can yet be operating. Horizon accounts for roughly
+14% of the discrepancy.
 
-**6. What actually explains it.** A horizon-independent multiplicative gap is
-the signature of a scale parameter, not a mechanism. In Lee-Carter the whole
-interval is scaled by sigma, the innovation SD, estimated from the residuals of
-the fitted series. A reconstruction is built by interpolating sparse
-observations through model life tables, which removes exactly the shocks sigma
-is meant to measure. Fitting the same model to 30 countries: those with
-long-standing civil registration have median sigma 2.95, those without 1.02
-(Mann-Whitney p < 0.0001). The Gambia sits at 1.02.
+**What appears to explain the rest.** A gap that is largely independent of
+horizon points to a scale parameter rather than a mechanism. In Lee-Carter the
+whole interval is scaled by $\sigma$, the innovation standard deviation,
+estimated from the residuals of the fitted series. A reconstruction is built by
+interpolating sparse observations through model life tables, which suppresses
+the short-term variation that $\sigma$ is meant to measure. Fitting the same
+model to thirty countries, median $\sigma$ is 2.95 where civil registration is
+long-standing and 1.02 where it is absent (Mann-Whitney, p < 0.0001). The Gambia
+sits at 1.02.
 
-This vindicates the intuition I started with while showing why my own first test
-of it failed. Comparing reconstructions to each other detects only where they
-differ — and smoothing is something they all do. A bias shared by every member
-of a comparison set is invisible from inside it.
+This supports the intuition I began with, but it also shows why my own first
+test of that intuition failed. Comparing reconstructions against each other can
+only detect the ways in which they differ, and smoothing is something all of
+them do, so a bias common to every member of the comparison set cannot be seen
+from inside it.
 
 ## Where I need supervision
 
-1. **Is the sigma result solid enough to carry a paper?** The raw ratio is
-   2.90x, but the normalisation-invariant version (sigma / |drift|) is 1.57x,
-   and the groups differ in income and age structure as well as data regime. I
-   think this needs a matched design and I would like help specifying one.
-2. **Framing and venue.** I am targeting *Demographic Research* (open access, no
-   publication fee). Is that realistic for this?
+1. **Whether the $\sigma$ result is solid enough to carry a paper.** The raw
+   ratio is 2.90, but the normalisation-invariant version, $\sigma / |drift|$,
+   is 1.57, and the two groups of countries differ in income and age structure
+   as well as in data regime. I currently report the effect as bounded between
+   1.6 and 2.9. I think this needs a matched design and I would like help
+   specifying one.
+2. **Framing and choice of venue.** I am aiming at *Demographic Research*, which
+   is open access and charges no publication fee. I would like to know whether
+   that is realistic for work of this kind.
 3. **Co-authorship and institutional standing.** A single-authored undergraduate
-   submission is at a considerable disadvantage in review.
-4. **Validation data I cannot reach alone.** The Farafenni and Basse
-   surveillance sites would give directly observed Gambian mortality — the ideal
-   external check on sigma, and far better than borrowing from Sweden.
+   submission is at a considerable disadvantage in review, and I would benefit
+   from a reader who knows this literature better than I do.
+4. **Validation data I cannot obtain alone.** The Farafenni and Basse
+   surveillance sites hold directly observed Gambian mortality, which would let
+   me estimate $\sigma$ for this population instead of borrowing it from
+   countries such as Sweden. I have drafted an approach to MRCG but would rather
+   send it with institutional backing than on my own.
 
 ## What I am asking for
 
-Supervision of this work toward a journal submission. A draft manuscript is in
+Supervision of this work towards a journal submission. A draft manuscript is in
 the repository at `paper/gambia-mortality-uncertainty.tex`. Every number above is
-reproduced by a script in `src/`, from data fetched by pinned commit, so anything
-here can be checked directly.
+produced by a named script in `src/`, from data fetched at a pinned commit, so
+anything here can be checked directly.
 
-I should be straightforward about how this went. My first two hypotheses were
-both wrong, and my third explains only a seventh of the effect. The answer came
-from following the shape of the residual discrepancy rather than from the idea I
-started with. I think the paper is stronger for containing that sequence than it
-would be if it reported only the final result — but that judgement is exactly
-the kind of thing I would like an experienced reader to challenge.
+I should be straightforward about how the project went. My first two hypotheses
+were wrong and my third explains about a seventh of the effect. The answer came
+from following the shape of what was left over rather than from the idea I
+started with. My own view is that the paper is stronger for reporting that
+sequence than it would be if it presented only the final result, but that is
+exactly the sort of judgement I would like an experienced reader to challenge.
