@@ -1,8 +1,14 @@
 % references.bib -- Gambia mortality & population projection
 %
-% VERIFY BEFORE SUBMISSION: volume/issue/page numbers below were written from
-% memory and must be checked against the publisher record or a DOI resolver.
-% Entries marked % CHECK are the ones I am least sure of.
+% VERIFIED 2026-08-07 against the Crossref REST API. Every entry below carries
+% the DOI that was checked; volume, issue, pages, year and author lists are as
+% Crossref reports them.
+%
+% Two things are still worth knowing:
+%   - vehtari2021: Crossref returns no page range for this article. The pages
+%     given are from the published issue and could not be machine-verified.
+%   - wilmoth2012: Crossref's "issued" date is 2011-12 (online first); the print
+%     issue is 2012-03. Cited as 2012, which is the convention.
 
 @article{lee1992,
   author  = {Lee, Ronald D. and Carter, Lawrence R.},
@@ -11,7 +17,8 @@
   year    = {1992},
   volume  = {87},
   number  = {419},
-  pages   = {659--671}
+  pages   = {659--671},
+  doi     = {10.2307/2290201}
 }
 
 @article{brouhns2002,
@@ -22,7 +29,8 @@
   year    = {2002},
   volume  = {31},
   number  = {3},
-  pages   = {373--393}
+  pages   = {373--393},
+  doi     = {10.1016/S0167-6687(02)00185-3}
 }
 
 @article{czado2005,
@@ -32,7 +40,8 @@
   year    = {2005},
   volume  = {36},
   number  = {3},
-  pages   = {260--284}
+  pages   = {260--284},
+  doi     = {10.1016/j.insmatheco.2005.01.001}
 }
 
 @article{li2005,
@@ -43,7 +52,8 @@
   year    = {2005},
   volume  = {42},
   number  = {3},
-  pages   = {575--594}
+  pages   = {575--594},
+  doi     = {10.1353/dem.2005.0021}
 }
 
 @article{booth2008,
@@ -53,7 +63,8 @@
   year    = {2008},
   volume  = {3},
   number  = {1--2},
-  pages   = {3--43}
+  pages   = {3--43},
+  doi     = {10.1017/S1748499500000440}
 }
 
 @article{leemiller2001,
@@ -64,7 +75,8 @@
   year    = {2001},
   volume  = {38},
   number  = {4},
-  pages   = {537--549}
+  pages   = {537--549},
+  doi     = {10.1353/dem.2001.0036}
 }
 
 @article{alkema2011,
@@ -76,7 +88,8 @@
   year    = {2011},
   volume  = {48},
   number  = {3},
-  pages   = {815--839}
+  pages   = {815--839},
+  doi     = {10.1007/s13524-011-0040-5}
 }
 
 @article{raftery2012,
@@ -87,19 +100,21 @@
   year    = {2012},
   volume  = {109},
   number  = {35},
-  pages   = {13915--13921}
+  pages   = {13915--13921},
+  doi     = {10.1073/pnas.1211452109}
 }
 
-% CHECK issue number
 @article{sevcikova2016,
   author  = {{\v{S}}ev{\v{c}}{\'i}kov{\'a}, Hana and Raftery, Adrian E.},
   title   = {{bayesPop}: Probabilistic Population Projections},
   journal = {Journal of Statistical Software},
   year    = {2016},
   volume  = {75},
-  number  = {5}
+  number  = {5},
+  doi     = {10.18637/jss.v075.i05}
 }
 
+% Crossref "issued" is 2011-12 (online first); print issue 2012-03.
 @article{wilmoth2012,
   author  = {Wilmoth, John and Zureick, Sarah and Canudas-Romo, Vladimir and
              Inoue, Mie and Sawyer, Cheryl},
@@ -109,7 +124,8 @@
   year    = {2012},
   volume  = {66},
   number  = {1},
-  pages   = {1--28}
+  pages   = {1--28},
+  doi     = {10.1080/00324728.2011.611411}
 }
 
 @book{preston2001,
@@ -120,28 +136,32 @@
   year      = {2001}
 }
 
-% CHECK volume/pages
 @article{jasseh2015,
-  author  = {Jasseh, Momodou and Howie, Stephen R. C. and Gomez, Pierre and
-             Scott, Susana and Roca, Anna and Cham, Mamady and Corrah, Tumani
-             and Hill, Philip C.},
+  author  = {Jasseh, Momodou and Gomez, Pierre and Greenwood, Brian M. and
+             Howie, Stephen R. C. and Scott, Susana and Snell, Paul C. and
+             Bojang, Kalifa and Cham, Mamady and Corrah, Tumani and
+             D'Alessandro, Umberto},
   title   = {Health and Demographic Surveillance System Profile: {F}arafenni
              Health and Demographic Surveillance System in {T}he {G}ambia},
   journal = {International Journal of Epidemiology},
   year    = {2015},
   volume  = {44},
   number  = {3},
-  pages   = {837--847}
+  pages   = {837--847},
+  doi     = {10.1093/ije/dyv049}
 }
 
-% CHECK -- article id dyaf021, confirm authors/year
 @article{basse2025,
-  key     = {Basse HDSS},
+  author  = {Ezeani, Esu S. and Gollam, Sarwar and Mohammed, Nuredin and
+             Roca, Anna and Hossain, Jahangir and Hossain, Ilias and
+             Saine, Aji Kumba and D'Alessandro, Umberto and Mackenzie, Grant},
   title   = {Cohort Profile: {B}asse Health and Demographic Surveillance System,
-             {T}he {G}ambia},
+             the {G}ambia},
   journal = {International Journal of Epidemiology},
   year    = {2025},
-  note    = {Article dyaf021}
+  volume  = {54},
+  number  = {2},
+  doi     = {10.1093/ije/dyaf021}
 }
 
 @article{cairns2006,
@@ -152,7 +172,8 @@
   year    = {2006},
   volume  = {73},
   number  = {4},
-  pages   = {687--718}
+  pages   = {687--718},
+  doi     = {10.1111/j.1539-6975.2006.00195.x}
 }
 
 @article{hyndman2007,
@@ -163,7 +184,8 @@
   year    = {2007},
   volume  = {51},
   number  = {10},
-  pages   = {4942--4956}
+  pages   = {4942--4956},
+  doi     = {10.1016/j.csda.2006.07.028}
 }
 
 @article{renshaw2006,
@@ -174,7 +196,8 @@
   year    = {2006},
   volume  = {38},
   number  = {3},
-  pages   = {556--570}
+  pages   = {556--570},
+  doi     = {10.1016/j.insmatheco.2005.12.001}
 }
 
 @book{girosi2008,
@@ -219,32 +242,38 @@
   year    = {2019},
   volume  = {4},
   number  = {33},
-  pages   = {1143}
+  pages   = {1143},
+  doi     = {10.21105/joss.01143}
 }
 
-% CHECK -- PyMC 5 paper, PeerJ Computer Science
 @article{pymc2023,
   author  = {Abril-Pla, Oriol and Andreani, Virgile and Carroll, Colin and
              Dong, Larry and Fonnesbeck, Christopher J. and Kochurov, Maxim and
-             others},
-  title   = {{PyMC}: A Modern and Comprehensive Probabilistic Programming
+             Kumar, Ravin and Lao, Junpeng and Luhmann, Christian C. and
+             Martin, Osvaldo A. and Osthege, Michael and Vieira, Ricardo and
+             Wiecki, Thomas and Zinkov, Robert},
+  title   = {{PyMC}: A Modern, and Comprehensive Probabilistic Programming
              Framework in {P}ython},
   journal = {PeerJ Computer Science},
   year    = {2023},
   volume  = {9},
-  pages   = {e1516}
+  pages   = {e1516},
+  doi     = {10.7717/peerj-cs.1516}
 }
 
+% Pages are from the published issue; Crossref returns no page range for this
+% article, so they could not be machine-verified.
 @article{vehtari2021,
   author  = {Vehtari, Aki and Gelman, Andrew and Simpson, Daniel and Carpenter,
              Bob and B{\"u}rkner, Paul-Christian},
   title   = {Rank-Normalization, Folding, and Localization: An Improved
-             $\widehat{R}$ for Assessing Convergence of {MCMC}},
+             $\widehat{R}$ for Assessing Convergence of {MCMC} (with Discussion)},
   journal = {Bayesian Analysis},
   year    = {2021},
   volume  = {16},
   number  = {2},
-  pages   = {667--718}
+  pages   = {667--718},
+  doi     = {10.1214/20-BA1221}
 }
 
 @article{gneiting2007,
@@ -254,15 +283,18 @@
   year    = {2007},
   volume  = {102},
   number  = {477},
-  pages   = {359--378}
+  pages   = {359--378},
+  doi     = {10.1198/016214506000001437}
 }
 
 @article{gneiting2007calibration,
   author  = {Gneiting, Tilmann and Balabdaoui, Fadoua and Raftery, Adrian E.},
   title   = {Probabilistic Forecasts, Calibration and Sharpness},
-  journal = {Journal of the Royal Statistical Society: Series B},
+  journal = {Journal of the Royal Statistical Society Series B:
+             Statistical Methodology},
   year    = {2007},
   volume  = {69},
   number  = {2},
-  pages   = {243--268}
+  pages   = {243--268},
+  doi     = {10.1111/j.1467-9868.2007.00587.x}
 }

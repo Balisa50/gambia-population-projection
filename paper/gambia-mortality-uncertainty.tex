@@ -118,6 +118,7 @@ This paper makes four contributions:
   \item We document a large and consistent gap between the prediction intervals
         produced by three standard mortality models fitted to a reconstruction
         and those produced by the UN's hierarchical Bayesian method
+        \citep{raftery2012, alkema2011, sevcikova2016}
         (Section~\ref{sec:mortality}).
   \item We test and reject the hypothesis that the gap is an artefact of input
         smoothing, by refitting the identical model to three successive
@@ -390,7 +391,11 @@ extra width comes from uncertainty about a long-run ceiling, that uncertainty is
 negligible a year out and dominant fifty years out, so the ratio of interval
 widths should \emph{grow} with horizon. If instead the two methods differ by a
 fixed multiple at every horizon, the structural account cannot be the
-explanation.
+explanation. The UN's projections are produced by the Bayesian hierarchical
+framework of \citet{raftery2012} and \citet{alkema2011}, implemented in
+\texttt{bayesPop} \citep{sevcikova2016}, in which the pace of mortality decline
+is modelled as decelerating toward a ceiling estimated by borrowing strength
+across countries.
 
 \begin{table}[htbp]
 \centering
