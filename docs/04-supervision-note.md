@@ -61,31 +61,39 @@ Ratio 0.9. Consistent with a constant plus noise.
 while all sitting 13% above the census. Mutual consistency between
 reconstructions is not evidence that they are accurate.
 
-## What I want to do next, and where I need supervision
+**5. The third explanation is real but small.** A random walk has no asymptote,
+while the UN's method carries uncertainty about a long-run ceiling. That
+predicts the gap should *grow* with horizon. It does — but only 1.27-fold over
+fifty years, while the gap is already 4.1-fold at one year out, where no ceiling
+can matter yet. Horizon explains about 14% of the discrepancy.
 
-The remaining explanation is structural. A random walk with drift has no
-asymptote — it holds no view about how far mortality decline can ultimately go,
-and its variance grows linearly in the horizon regardless. The UN's method
-models the pace of decline as diminishing toward a ceiling and carries
-uncertainty about where that ceiling is. At a fifty-year horizon that term
-should dominate.
+**6. What actually explains it.** A horizon-independent multiplicative gap is
+the signature of a scale parameter, not a mechanism. In Lee-Carter the whole
+interval is scaled by sigma, the innovation SD, estimated from the residuals of
+the fitted series. A reconstruction is built by interpolating sparse
+observations through model life tables, which removes exactly the shocks sigma
+is meant to measure. Fitting the same model to 30 countries: those with
+long-standing civil registration have median sigma 2.95, those without 1.02
+(Mann-Whitney p < 0.0001). The Gambia sits at 1.02.
 
-That is a testable claim: the two intervals should diverge systematically **as a
-function of horizon**, rather than differing by a constant factor. That is the
-next experiment.
+This vindicates the intuition I started with while showing why my own first test
+of it failed. Comparing reconstructions to each other detects only where they
+differ — and smoothing is something they all do. A bias shared by every member
+of a comparison set is invisible from inside it.
 
-Where I would benefit most from supervision:
+## Where I need supervision
 
-1. **Is the structural argument the right one, or am I missing a candidate?**
-   This is the question I most want a second opinion on.
+1. **Is the sigma result solid enough to carry a paper?** The raw ratio is
+   2.90x, but the normalisation-invariant version (sigma / |drift|) is 1.57x,
+   and the groups differ in income and age structure as well as data regime. I
+   think this needs a matched design and I would like help specifying one.
 2. **Framing and venue.** I am targeting *Demographic Research* (open access, no
-   publication fee). Is that realistic, and is the null-result framing publishable
-   as I have set it up?
+   publication fee). Is that realistic for this?
 3. **Co-authorship and institutional standing.** A single-authored undergraduate
    submission is at a considerable disadvantage in review.
-4. **Validation data I cannot reach alone.** Comparison against the Farafenni and
-   Basse surveillance life tables, and against IHME GBD, both require access and
-   manual extraction.
+4. **Validation data I cannot reach alone.** The Farafenni and Basse
+   surveillance sites would give directly observed Gambian mortality — the ideal
+   external check on sigma, and far better than borrowing from Sweden.
 
 ## What I am asking for
 
@@ -94,8 +102,9 @@ the repository at `paper/gambia-mortality-uncertainty.tex`. Every number above i
 reproduced by a script in `src/`, from data fetched by pinned commit, so anything
 here can be checked directly.
 
-I should be straightforward about the state of it: the two experiments I have
-run are both null results. I think that is the honest and more interesting
-version of the paper — two plausible explanations eliminated narrows the field
-for the one that remains — but that judgement is exactly the kind of thing I
-would like an experienced reader to challenge.
+I should be straightforward about how this went. My first two hypotheses were
+both wrong, and my third explains only a seventh of the effect. The answer came
+from following the shape of the residual discrepancy rather than from the idea I
+started with. I think the paper is stronger for containing that sequence than it
+would be if it reported only the final result — but that judgement is exactly
+the kind of thing I would like an experienced reader to challenge.

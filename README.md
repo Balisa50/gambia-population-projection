@@ -39,15 +39,19 @@ and how much does the answer depend on which method you pick?
 4. **The country is entering its demographic dividend.** The total dependency
    ratio falls from 77 to about 49, even as old-age dependency roughly triples
    (5.4 to 17.8 per 100 working-age adults).
-5. **Two obvious explanations for the narrow ranges are wrong.** I tested both
-   and both failed. It is not because the input series is a reconstruction:
-   fitting the same model to three WPP revisions moves the answer by only 0.3
-   to 0.6 years, against 1.5 to 1.6 years of model uncertainty. And it is not an
-   unstable drift being treated as constant: the drift moves across fitting
-   windows by no more than its own standard error. What is left is the shape of
-   the model itself, which is the next thing to test.
+5. **I found out why the ranges are so narrow, after two wrong guesses.** It is
+   not that different reconstructions disagree (they agree closely, on both
+   trend and level). It is not an unstable drift held constant (it moves less
+   than its own standard error). It is only slightly the missing long-run
+   ceiling in a random walk (about a seventh of the gap). It is that **sigma,
+   the innovation volatility that scales the whole interval, is estimated from a
+   series whose shocks have been smoothed away.** Across 30 countries, those
+   with real death registration have median sigma 2.95; those without, 1.02.
+   The Gambia is at 1.02.
 6. **Reconstructions agreeing is not the same as being right.** The revisions
-   agree closely with each other while sitting 13% above the census.
+   agree closely with each other while sitting 13% above the census. And the
+   thing they all get wrong - smoothness - is invisible if you only compare them
+   to each other. That is why the first experiment came back null.
 
 ## The data
 
@@ -89,6 +93,8 @@ python src/validation.py             # validation summary
 python src/fetch_revisions.py            # earlier WPP revisions (2022, 2019)
 python src/reconstruction_uncertainty.py # does the reconstruction explain it? (no)
 python src/drift_stability.py            # does an unstable drift explain it? (no)
+python src/horizon_divergence.py         # does the missing ceiling? (14% of it)
+python src/volatility_comparison.py      # sigma, across 30 countries (yes)
 ```
 
 Figures land in `figures/`, processed tables in `data/processed/`.
