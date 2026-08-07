@@ -39,6 +39,15 @@ and how much does the answer depend on which method you pick?
 4. **The country is entering its demographic dividend.** The total dependency
    ratio falls from 77 to about 49, even as old-age dependency roughly triples
    (5.4 to 17.8 per 100 working-age adults).
+5. **Two obvious explanations for the narrow ranges are wrong.** I tested both
+   and both failed. It is not because the input series is a reconstruction:
+   fitting the same model to three WPP revisions moves the answer by only 0.3
+   to 0.6 years, against 1.5 to 1.6 years of model uncertainty. And it is not an
+   unstable drift being treated as constant: the drift moves across fitting
+   windows by no more than its own standard error. What is left is the shape of
+   the model itself, which is the next thing to test.
+6. **Reconstructions agreeing is not the same as being right.** The revisions
+   agree closely with each other while sitting 13% above the census.
 
 ## The data
 
@@ -76,6 +85,10 @@ python src/coherent.py               # Li-Lee coherent model
 python src/projection.py             # engine, validated against the UN
 python src/independent_projection.py # the headline: census-based projection
 python src/validation.py             # validation summary
+
+python src/fetch_revisions.py            # earlier WPP revisions (2022, 2019)
+python src/reconstruction_uncertainty.py # does the reconstruction explain it? (no)
+python src/drift_stability.py            # does an unstable drift explain it? (no)
 ```
 
 Figures land in `figures/`, processed tables in `data/processed/`.
