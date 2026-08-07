@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{authblk}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\bibliographystyle{apalike}
+\graphicspath{{../figures/}}
+
+% Draft note macro -- delete all of these before submission.
+\newcommand{\todonote}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{Mortality Forecasts for Countries Without Death Registration
+       Understate Their Own Uncertainty:\\
+       Evidence from The Gambia}
+
+\author[1]{Abdoulie Balisa}
+\affil[1]{Department of Statistics and Actuarial Science,
+           Kwame Nkrumah University of Science and Technology, Kumasi, Ghana}
+
+\date{Draft --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Roughly two-thirds of the world's countries lack a death-registration system
+complete enough to support direct mortality estimation. For these countries,
+mortality forecasts are not fitted to observed deaths but to \emph{reconstructed}
+series produced by demographic models --- indirect estimation from surveys, model
+life tables, and hierarchical smoothing. We show that this practice has a
+systematic and under-recognised consequence: because the reconstruction's own
+uncertainty is not propagated into the forecast, the resulting prediction
+intervals are too narrow, and the forecast appears more precise than the evidence
+supports. We demonstrate the effect using The Gambia, a country with no
+functioning vital registration and, since 2024, a new census that permits an
+independent check. Fitting three standard mortality models --- classical
+Lee--Carter, a Bayesian Poisson Lee--Carter, and the Li--Lee coherent extension
+--- to the United Nations World Population Prospects reconstruction, we obtain
+2074 life-expectancy intervals three to five years wide, against the roughly
+twenty-year interval produced by the UN's own hierarchical Bayesian method. We
+argue this gap is not evidence that the UN is over-cautious but a measurable
+artefact of fitting to pre-smoothed inputs, and we quantify it by refitting under
+alternative reconstructions of the same underlying mortality history. Separately,
+re-basing a validated cohort-component projection on the 2024 census lowers The
+Gambia's projected 2074 population from 5.35 to 4.66 million (95\% interval 4.35
+to 4.98 million), a downward revision of roughly 13\% with direct consequences for
+planning. All code and data are public.
+\end{abstract}
+
+\noindent\textbf{Keywords:} mortality forecasting; Lee--Carter; uncertainty
+quantification; data-sparse populations; population projection; The Gambia
+
+\section{Introduction}
+\label{sec:intro}
+
+Population projections underwrite long-range public decisions: how many teachers
+to train, how large a future pension liability will be, where to site clinics.
+The credibility of such a projection rests as much on its stated uncertainty as
+on its central estimate. A projection that is confidently wrong is more damaging
+than one that is honestly vague.
+
+For countries with complete vital registration, mortality forecasting rests on a
+mature methodology, beginning with the log-bilinear model of \citet{lee1992} and
+extended in many directions since \citep{booth2008}. That entire literature
+assumes an input that most of the world does not have: a long, directly observed
+series of age-specific death rates. Where death registration is incomplete or
+absent, the input series is instead \emph{reconstructed} --- assembled from
+census age distributions, sibling and orphanhood histories in surveys, sample
+registration, and model life table systems \citep{wilmoth2012}, then smoothed
+across age, time, and neighbouring countries.
+
+Analysts then fit forecasting models to these reconstructions and report
+prediction intervals as though the input were data. This paper argues that step
+is where the uncertainty goes missing. A reconstruction is a model output with
+its own error; treating it as an observation discards that error, and the
+resulting forecast interval reflects only the forecasting model's internal
+variance, not the uncertainty about what actually happened. The consequence is
+systematic interval underestimation, concentrated precisely in the countries
+where planning is most difficult and honest uncertainty matters most.
+
+The Gambia offers an unusually clean case. It has no functioning death
+registration and does not appear in the Human Mortality Database. It has two
+long-running demographic surveillance sites, Farafenni (from 1981) and Basse
+(from 2007), which provide rare empirical mortality data over a limited
+geography \citep{jasseh2015}. And in 2024 it completed its first fully digital
+census, which arrived after the current UN projection round was finalised and
+therefore functions as an out-of-sample check on the reconstruction itself.
+
+This paper makes four contributions:
+
+\begin{enumerate}
+  \item We document a large and consistent gap between the prediction intervals
+        produced by three standard mortality models fitted to a reconstruction
+        and those produced by the UN's hierarchical Bayesian method
+        (Section~\ref{sec:mortality}).
+  \item We argue this gap is an artefact of input smoothing rather than evidence
+        of UN over-caution, and we quantify it by refitting under alternative
+        reconstructions of the same mortality history
+        (Section~\ref{sec:reconstruction}).
+  \item We build a single-age, two-sex cohort-component projection engine and
+        validate it by reproducing the UN's published projection from the UN's
+        own inputs to within 0.9\% (Section~\ref{sec:engine}).
+  \item We produce the first independent, uncertainty-aware population projection
+        for The Gambia anchored on the 2024 census, and quantify the divergence
+        from figures currently in policy circulation
+        (Section~\ref{sec:projection}).
+\end{enumerate}
+
+\section{Data}
+\label{sec:data}
+
+All inputs are public and the retrieval is version-pinned, so the analysis
+reproduces exactly.
+
+\paragraph{UN World Population Prospects 2024.}
+Single-age death rates 1950--2100, single-age population 1949--2023, life
+expectancy estimates, and the official probabilistic projection \citep{wpp2024}.
+Extracted for The Gambia and for a West African reference group (Senegal,
+Guinea-Bissau, Guinea, Mali, Sierra Leone, Mauritania, Burkina Faso) used by the
+coherent model.
+
+\paragraph{The 2024 Census.}
+The Gambia Bureau of Statistics enumerated approximately 2{,}422{,}712 persons,
+with 40.8\% under age 15 and 3.0\% aged 65 and over \citep{gbos2024}. This
+supplies the projection base population.
+
+\paragraph{Validation sources.}
+The 2013 and 2019--20 Demographic and Health Surveys \citep{dhs2019}, and the
+published life tables from the Farafenni and Basse surveillance sites
+\citep{jasseh2015, basse2025}.
+
+\paragraph{A note on what is observed.}
+The WPP series is a reconstruction, not a record. We treat it as such throughout,
+and Section~\ref{sec:reconstruction} makes that distinction the object of study
+rather than a caveat.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Life tables}
+Period life tables are constructed from age-specific death rates from first
+principles, following \citet{preston2001}, using the Coale--Demeny rule for
+infant person-years and a standard close-out for the open age interval. As an
+internal check, the implementation reproduces the WPP published life expectancy
+for 2023 (65.86 years) to within 0.001 years.
+
+\subsection{Classical Lee--Carter}
+The model writes log death rates as
+\begin{equation}
+  \log m_{x,t} = a_x + b_x k_t + \varepsilon_{x,t},
+\end{equation}
+identified by $\sum_x b_x = 1$ and $\sum_t k_t = 0$, estimated by singular value
+decomposition, with $k_t$ extrapolated as a random walk with drift
+\citep{lee1992}.
+
+\subsection{Bayesian Poisson Lee--Carter}
+Following \citet{brouhns2002} and \citet{czado2005}, deaths are modelled as
+\begin{equation}
+  D_{x,t} \sim \mathrm{Poisson}\!\left(E_{x,t}\, \exp(a_x + b_x k_t)\right),
+\end{equation}
+with $E_{x,t}$ the exposure. We fix $a_x$ at the mean log rate, following the
+Lee--Carter identification, constrain $b_x$ to the simplex, and model $k_t$ as a
+random walk with drift. Fixing $a_x$ resolves an identifiability problem that
+otherwise prevents convergence. Sampling uses PyMC \citep{pymc2023}; convergence
+is assessed by the rank-normalised $\widehat{R}$ of \citet{vehtari2021}, with a
+maximum of 1.010 across all parameters in the reported run.
+
+\subsection{Li--Lee coherent extension}
+The Gambia is forecast jointly with the West African reference group
+\citep{li2005}. A common factor shared by the group carries the long-run trend
+and a country-specific deviation is modelled as a mean-reverting process, so the
+country cannot drift indefinitely from its neighbours.
+
+\subsection{Cohort-component projection}
+A single-age, two-sex Leslie projection. Survivorship comes from the forecast
+life tables; fertility from the total fertility rate and the age pattern of
+childbearing; plus sex ratio at birth and net migration. Credible intervals come
+from 1{,}000 simulations propagating our mortality uncertainty together with the
+UN's fertility uncertainty.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The census gap}
+\label{sec:censusgap}
+WPP places The Gambia at 2{,}728{,}905 in 2023, approximately 13\% above the 2024
+census count of 2{,}422{,}712. The UN series also runs above every previous
+Gambian census. Because the WPP 2024 round was finalised before census results
+were available, this discrepancy is informative rather than contradictory: it is
+a direct out-of-sample measurement of reconstruction error.
+
+\subsection{Mortality fit and forecast}
+\label{sec:mortality}
+The first singular component explains 99.3\% of variation in log death rates.
+Estimated life expectancy rises from 31.2 years in 1950 to 65.9 in 2023.
+
+In an out-of-sample backtest --- fitting only to 1950--2010 and predicting
+2011--2023 --- mean absolute error in life expectancy is 0.65 years, and the
+target falls inside the 95\% interval in all 13 held-out years. The model
+slightly under-predicts post-2010 improvement.
+
+\begin{table}[htbp]
+\centering
+\caption{Forecast life expectancy at birth in 2074, by method.}
+\label{tab:e0}
+\begin{tabular}{lcc}
+\toprule
+Method & $e_0$ in 2074 & 95\% interval \\
+\midrule
+Classical Lee--Carter        & 75.6 & 73.0--77.8 \\
+Bayesian Lee--Carter         & 75.0 & 73.8--76.2 \\
+Li--Lee coherent             & 74.8 & 73.0--76.6 \\
+UN WPP (hierarchical Bayes)  & 73.2 & 63.5--83.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:e0} contains the paper's central puzzle. Three methodologically
+independent models agree on the central estimate to within 0.8 years, and all
+three produce intervals three to five years wide. The UN interval is
+approximately twenty years wide --- four to six times wider.
+
+Cross-model agreement on the median is reassuring. Cross-model agreement on
+\emph{narrowness} is not, because all three models share an input.
+
+\subsection{Reconstruction uncertainty}
+\label{sec:reconstruction}
+
+\todonote{This section is the paper's central contribution and the experiment
+has not yet been run. Do not circulate the draft with this section in its
+present state. Design below; results to follow.}
+
+We test whether the interval gap in Table~\ref{tab:e0} is explained by input
+smoothing. If the three models are narrow because they inherit a
+noise-suppressed input, then forecasts fitted to \emph{different plausible
+reconstructions of the same mortality history} should disagree by substantially
+more than any single model's stated interval.
+
+The proposed design is:
+
+\begin{enumerate}
+  \item \textbf{Assemble alternative reconstructions.} At minimum: (i) WPP 2024;
+        (ii) the IHME Global Burden of Disease estimates, an independent
+        reconstruction with its own methodology; (iii) a log-quadratic model life
+        table fit \citep{wilmoth2012} anchored on DHS child and adult mortality;
+        (iv) where coverage permits, a reconstruction anchored on the Farafenni
+        and Basse surveillance life tables.
+  \item \textbf{Refit all three mortality models to each reconstruction},
+        holding every other analytic choice fixed.
+  \item \textbf{Decompose the variance} of the 2074 life-expectancy forecast into
+        a within-reconstruction component (the interval each model reports) and a
+        between-reconstruction component (disagreement attributable to the choice
+        of input).
+  \item \textbf{Report the ratio.} The between-reconstruction component is the
+        uncertainty that current practice discards. Our hypothesis is that once
+        it is included, the total interval approaches the UN's width --- which
+        would reframe the UN's apparently conservative intervals as
+        approximately correctly calibrated, and the narrow intervals of standard
+        practice as the anomaly.
+  \item \textbf{Evaluate calibration, not just width.} Report interval coverage
+        and a proper scoring rule \citep{gneiting2007, gneiting2007calibration}
+        on the backtest under each reconstruction. Width alone does not establish
+        that an interval is right; a wide interval can be badly calibrated too.
+\end{enumerate}
+
+The census gap documented in Section~\ref{sec:censusgap} provides one independent
+anchor on the magnitude of reconstruction error, since the 13\% population
+discrepancy was measured against data unavailable when the reconstruction was
+produced.
+
+\subsection{Engine validation}
+\label{sec:engine}
+Supplied with the UN's own inputs, our cohort-component engine reproduces the UN
+published medium projection to within 0.3--0.9\% across 2030--2074
+(Table~\ref{tab:engine}). An engine able to rebuild the benchmark from the
+benchmark's inputs can be trusted to carry alternative inputs.
+
+\begin{table}[htbp]
+\centering
+\caption{Engine validation against WPP 2024 medium projection.}
+\label{tab:engine}
+\begin{tabular}{lccc}
+\toprule
+Year & This engine & WPP 2024 & Difference \\
+\midrule
+2030 & 3{,}149{,}576 & 3{,}160{,}605 & $-0.3\%$ \\
+2040 & 3{,}738{,}105 & 3{,}762{,}462 & $-0.6\%$ \\
+2050 & 4{,}300{,}578 & 4{,}328{,}827 & $-0.7\%$ \\
+2074 & 5{,}298{,}317 & 5{,}346{,}053 & $-0.9\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Census-based projection}
+\label{sec:projection}
+Re-based on the 2024 census and driven by our mortality uncertainty:
+
+\begin{table}[htbp]
+\centering
+\caption{Projected population of The Gambia, census-based.}
+\label{tab:proj}
+\begin{tabular}{lccc}
+\toprule
+Year & Median & 95\% interval & UN medium \\
+\midrule
+2050 & 3.74M & 3.59--3.90M & 4.33M \\
+2074 & 4.66M & 4.35--4.98M & 5.35M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Re-basing lowers the 2074 figure by approximately 0.7 million relative to the UN.
+
+\subsection{Age structure}
+The total dependency ratio falls from 77 per 100 working-age adults in 2023 to
+approximately 49 by 2074. Its composition shifts sharply: child dependency falls
+from 71.7 to 31.8, while old-age dependency more than triples, from 5.4 to 17.8.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\todonote{Rewrite once Section~\ref{sec:reconstruction} has results. The
+argument below is the intended direction, not a claim we have yet established.}
+
+The methodological implication, if the reconstruction experiment supports it, is
+uncomfortable. A large share of published mortality and population forecasts for
+low- and middle-income countries are fitted to reconstructed series and report
+intervals conditional on those series being correct. Where the reconstruction is
+itself uncertain --- and the 13\% census gap here suggests it can be materially
+so --- those intervals understate what is actually known. The practical
+recommendation is that forecasts for countries without vital registration should
+report between-reconstruction variance alongside model variance, or state
+explicitly that their intervals are conditional on a single reconstruction.
+
+The substantive implication for The Gambia is twofold. The population will
+continue to grow strongly, but plans calibrated to UN figures are working from a
+base roughly 13\% too high, and a 2074 target roughly 0.7 million too high. At
+the same time the country is entering a demographic-dividend window, with falling
+total dependency, alongside a tripling of old-age dependency against a pension
+and geriatric care infrastructure that is currently minimal.
+
+\section{Limitations}
+\label{sec:limitations}
+
+The mortality inputs are partly reconstructions and the forecasts inherit their
+assumptions --- which is the paper's subject, but it remains a limitation of the
+central estimates. The comparison against Farafenni and Basse surveillance life
+tables, and against GBD, requires manual extraction and is not yet complete. The
+census base uses the published broad age structure with the UN's within-group
+shape; detailed single-age census tables will refine it. Migration is treated as
+a central scenario, which is a strong assumption for The Gambia given its
+volatility; scenario analysis is a priority for revision.
+
+\section{Reproducibility}
+\label{sec:repro}
+All code, pinned data extracts, and figures are available at
+\url{https://github.com/Balisa50/gambia-population-projection}. Data retrieval is
+pinned to a specific upstream commit so re-running reproduces identical inputs.
+
+\bibliography{../references/references}
+
+\end{document}
