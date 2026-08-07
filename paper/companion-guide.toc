@@ -1,0 +1,19 @@
+\contentsline {section}{\numberline {1}The whole paper in plain language}{2}{section.1}%
+\contentsline {section}{\numberline {2}The vocabulary, in the order you meet it}{2}{section.2}%
+\contentsline {section}{\numberline {3}The story of the investigation}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The puzzle}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Attempt 1: is the input data uncertain in a way nobody counts?}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Attempt 2: is the constant-drift assumption to blame?}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Attempt 3: does the UN allow for a ceiling that we do not?}{7}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}What the shape told us}{7}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}The answer}{7}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Why the first test failed even though the intuition was right}{8}{subsection.3.7}%
+\contentsline {section}{\numberline {4}How to read each figure}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Figure 1, reconstruction uncertainty}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Figure 2, drift stability}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Figure 3, horizon divergence}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Figure 4, volatility comparison}{9}{subsection.4.4}%
+\contentsline {section}{\numberline {5}How to read each number}{9}{section.5}%
+\contentsline {section}{\numberline {6}Questions you will be asked}{10}{section.6}%
+\contentsline {section}{\numberline {7}What is genuinely weak}{11}{section.7}%
+\contentsline {section}{\numberline {8}If you only remember five things}{11}{section.8}%

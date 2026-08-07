@@ -10,7 +10,9 @@
 
 set -euo pipefail
 
+# The manuscript, plus the companion guide that explains it.
 DOC="gambia-mortality-uncertainty"
+GUIDE="companion-guide"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$HERE")"
 PY="${PY:-python}"
@@ -26,7 +28,7 @@ command -v pdflatex >/dev/null || {
 
 case "${1:-build}" in
   clean)
-    cd "$HERE"; rm -f "$DOC".{aux,bbl,blg,log,out,toc}
+    cd "$HERE"; rm -f "$DOC".{aux,bbl,blg,log,out,toc} "$GUIDE".{aux,log,out,toc}
     echo "cleaned"; exit 0 ;;
   figures)
     # The default figure style is dark and transparent, for the web; it is
@@ -51,4 +53,9 @@ pdflatex -interaction=nonstopmode -halt-on-error "$DOC.tex" | \
 if grep -q "Warning: Citation" "$DOC.log" 2>/dev/null; then
   echo "  WARNING: unresolved citations remain - check $DOC.log"
 fi
+# The guide has no bibliography, so two passes settle its table of contents.
+pdflatex -interaction=nonstopmode -halt-on-error "$GUIDE.tex" >/dev/null
+pdflatex -interaction=nonstopmode -halt-on-error "$GUIDE.tex" |   grep -E "^(Output written|!)" || true
+
 echo "Built $HERE/$DOC.pdf"
+echo "Built $HERE/$GUIDE.pdf"

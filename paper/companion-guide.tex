@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newcommand{\term}[1]{\medskip\noindent\textbf{#1}\quad}
+
+\title{Companion Guide to\\
+       \emph{Reconstructed Mortality Series Understate Forecast Uncertainty}}
+\author{Written for Abdoulie Balisa}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent
+This is not part of the paper. It exists so that you can explain the paper to
+someone else without reading from it. It defines every technical term in the
+order you meet it, says where each method came from and why we chose it, walks
+through what we tried and what failed, explains how to read each figure and
+each number, and lists the questions you are likely to be asked with answers
+you can give.
+
+If you can work through Section~\ref{sec:story} and Section~\ref{sec:questions}
+without looking anything up, you are ready to defend this.
+
+\tableofcontents
+
+% ==================================================================
+\section{The whole paper in plain language}
+
+Here is the argument in the order it runs.
+
+The Gambia does not record deaths. There is no system where a death is
+registered with the age of the person who died, so nobody knows directly how
+many people die at each age each year. Every published figure about Gambian
+mortality is an estimate built by other means.
+
+Despite this, the United Nations publishes life expectancy figures for The
+Gambia going back to 1950, and projections forward to 2100. They build these by
+taking whatever fragments exist, mostly censuses and household surveys, and
+filling the gaps with statistical models.
+
+If you take those UN numbers and fit a standard mortality forecasting model to
+them, the model predicts life expectancy in 2074 of about 75 years, and says it
+is 95\% confident the true value lies between roughly 73 and 78. That is a very
+narrow range for a prediction fifty years into the future.
+
+The UN's own forecast, using their more elaborate method, says 73.2 years with a
+range of 63.5 to 83.4. That range is about twenty years wide.
+
+Both cannot be right about how confident anyone should be. Same country, same
+data, similar central answer, but one method claims a five-year range and the
+other claims a twenty-year range. The paper asks which is closer to correct,
+and why they differ.
+
+We tested three explanations.
+
+The first was that the input data is itself uncertain and nobody accounts for
+it. This turned out to be wrong.
+
+The second was that the model wrongly assumes mortality improves at a fixed
+speed forever. This also turned out to be wrong.
+
+The third was that the UN allows for mortality improvement eventually slowing
+down and the simple model does not. This turned out to be right but small,
+explaining about one seventh of the difference.
+
+What actually explains most of it is a single number inside the model called
+$\sigma$, which measures how much mortality bounces around from year to year.
+When you build a data series by smoothing across gaps, you erase the bouncing.
+So $\sigma$ comes out small, and because the whole forecast interval is
+proportional to $\sigma$, the interval comes out narrow. The narrowness is an
+artefact of how the data was constructed, not a statement about how predictable
+Gambian mortality actually is.
+
+We showed this by fitting the same model to thirty countries. The fifteen with
+real death registration have a typical $\sigma$ of 2.95. The fifteen without
+have 1.02. The Gambia is 1.02.
+
+\medskip\noindent
+\textbf{The one-sentence version.} If your data was smoothed before you got it,
+your forecast will look more certain than it should, and for countries without
+death registration that is every forecast anyone publishes.
+
+% ==================================================================
+\section{The vocabulary, in the order you meet it}
+
+\term{Vital registration (or civil registration)}
+A government system where births and deaths are legally recorded. When it works,
+you know how many people of each age died each year, directly. Sweden has had
+one since the 1700s. The Gambia does not have a functioning one. This single
+fact is why the paper exists.
+
+\term{Age-specific death rate, written $m(x,t)$ or $m_{x,t}$}
+The proportion of people aged $x$ who die in year $t$. If 1{,}000 people are
+aged 60 and 12 of them die this year, $m(60, t) = 0.012$. The letter $m$ is for
+mortality, $x$ for age, $t$ for time. A full set of these numbers for every age
+and every year is a \emph{mortality surface}, and it is the raw material of
+everything in the paper.
+
+\term{Exposure}
+The number of person-years actually lived by people of a given age in a given
+year. It is the denominator of a death rate. If you want to know the death rate
+among 60-year-olds, you divide deaths by the number of 60-year-olds who were
+around to die.
+
+\term{Life table}
+A table that converts a set of death rates into what they mean for a person's
+life. It starts with 100{,}000 hypothetical newborns, applies the death rate at
+each age, and follows them until all are dead. From it you can read off how long
+people live on average. It was invented in the 1600s and is still the standard
+tool. Our code builds one from scratch in \texttt{src/lifetable.py}.
+
+\term{Life expectancy at birth, written $e_0$}
+The average number of years a newborn would live if the current death rates
+applied for its whole life. The subscript zero means "from age zero". This is
+the headline number of the paper. Gambian $e_0$ was 31.2 in 1950 and 65.9 in
+2023.
+
+Important subtlety you should be ready for: $e_0$ is not a prediction of how
+long babies born today will actually live. It is a summary of \emph{today's}
+death rates, expressed in years. If mortality keeps improving, real babies will
+live longer than today's $e_0$.
+
+\term{Reconstruction}
+An estimated data series built by a model rather than observed. The UN's Gambian
+death rates are a reconstruction. They took census age distributions, survey
+questions about sibling and child deaths, and fitted patterns from countries
+with real data, and produced a plausible complete series. This is legitimate and
+careful work. The paper's point is only that a reconstruction is a model output,
+and treating it as if it were an observation has consequences.
+
+\term{Model life table}
+A catalogue of mortality patterns observed in countries with good data. If you
+know one or two things about a population, such as infant mortality, you can
+look up the full age pattern that usually goes with it. This is how gaps get
+filled during reconstruction, and it is one of the mechanisms that smooths away
+the year-to-year variation that matters for this paper.
+
+\term{The Lee--Carter model}
+The standard mortality forecasting model, published by Ronald Lee and Lawrence
+Carter in 1992. It says:
+\[
+  \log m(x,t) = a_x + b_x k_t
+\]
+In words: the log death rate at age $x$ in year $t$ equals a fixed age pattern
+($a_x$), plus an age-specific sensitivity ($b_x$) multiplied by a single number
+that changes over time ($k_t$).
+
+The idea is that mortality at all ages moves together, driven by one underlying
+trend. You only have to forecast one number, $k_t$, and the model tells you what
+happens at every age.
+
+\begin{itemize}[leftmargin=1.4em]
+  \item $a_x$ is the average log death rate at age $x$ over the whole period. It
+        is the shape of mortality by age: high for infants, low in childhood,
+        rising through adulthood.
+  \item $b_x$ says how strongly each age responds when mortality improves. If
+        $b_x$ is large at age 1, then infant mortality falls fast when the
+        overall trend improves.
+  \item $k_t$ is the mortality index. One number per year. When it falls,
+        mortality is improving at all ages at once.
+\end{itemize}
+
+\term{Log}
+We work with the logarithm of death rates rather than the rates themselves.
+Two reasons. Death rates cannot be negative and logs enforce that automatically.
+And mortality improvement is roughly proportional, meaning a 2\% fall per year
+rather than a fixed amount per year, which is exactly what a log turns into a
+straight line.
+
+\term{Singular value decomposition (SVD)}
+A matrix technique that finds the dominant pattern in a table of numbers. Give
+it the mortality surface and it returns the single best-fitting combination of
+an age pattern and a time pattern. That is where $b_x$ and $k_t$ come from. It
+is closely related to principal component analysis.
+
+When we say "the first singular component explains 99.3\% of the variation", we
+mean that a single trend accounts for almost everything that happens in Gambian
+mortality across seventy years and a hundred ages. That is a very good fit, and
+it justifies using a one-factor model.
+
+\term{Random walk with drift}
+How we forecast $k_t$ into the future. A random walk means each year's value is
+last year's value plus a random shock. With drift means there is also a
+consistent push in one direction each year. So:
+\[
+  k_{t+1} = k_t + d + \varepsilon_t
+\]
+where $d$ is the drift and $\varepsilon_t$ is the random shock.
+
+\term{Drift, written $d$}
+The average amount $k_t$ moves per year. For The Gambia it is about $-1.5$ per
+year, negative because mortality is improving. It is the engine of the forecast:
+project the drift forward fifty years and you get the central estimate.
+
+\term{Innovation, and the innovation standard deviation $\sigma$}
+The "innovation" is the random shock $\varepsilon_t$, the part of each year's
+change that the drift does not explain. Its standard deviation is $\sigma$.
+
+$\sigma$ measures how bumpy mortality is. A country with epidemics, wars and
+hard winters has a large $\sigma$. A country with smooth, steady improvement has
+a small one.
+
+\textbf{This is the most important term in the paper.} The width of the forecast
+interval is directly proportional to $\sigma$. Double $\sigma$ and you double the
+uncertainty band. The paper's conclusion is that reconstruction makes $\sigma$
+too small, so every interval built from it is too narrow.
+
+\term{Prediction interval}
+A range that should contain the true future value with a stated probability. A
+95\% prediction interval should be wrong 5\% of the time. If it is wrong more
+often than that, it is too narrow, which is the accusation in this paper.
+
+\term{Credible interval}
+The Bayesian equivalent of a prediction interval. The practical difference does
+not matter much here; both are ranges with a stated probability. We use
+"interval" throughout to avoid the distinction.
+
+\term{Bayesian}
+An approach to statistics where you state what you believed before seeing the
+data (the \emph{prior}), combine it with the data, and get an updated belief
+(the \emph{posterior}). The output is a full distribution over possible answers
+rather than a single number with an error bar attached.
+
+\term{MCMC (Markov chain Monte Carlo)}
+The computational method that makes Bayesian models work in practice. You cannot
+usually write down the posterior distribution, so instead you draw thousands of
+samples from it by a random walk that is designed to visit each region in
+proportion to its probability. Our Bayesian model draws these samples using
+PyMC.
+
+\term{$\hat{R}$ (R-hat)}
+The standard check that MCMC actually worked. You run several independent chains
+and compare the variation within each chain to the variation between chains. If
+they agree, $\hat{R}$ is close to 1. Anything above about 1.01 means the chains
+have not settled and the results cannot be trusted. Ours is 1.010 at worst,
+which is acceptable.
+
+If someone asks whether your Bayesian model converged, this is the number they
+want.
+
+\term{Poisson}
+The standard probability distribution for counts of rare events. Deaths at a
+given age in a given year are counts, so we model them as Poisson rather than
+assuming a bell curve. This matters most at ages where few people die, where a
+bell curve would allow negative deaths.
+
+\term{Li--Lee coherent model}
+An extension by Nan Li and Ronald Lee (2005). Instead of forecasting The Gambia
+alone, you forecast it alongside its neighbours (Senegal, Mali, Guinea and
+others). A shared trend carries the long-run direction and each country is
+allowed a deviation from it, but that deviation is pulled back toward the group
+over time.
+
+The reason is that it is implausible for The Gambia to end up dramatically
+better or worse than every neighbouring country, which is what independent
+forecasting can produce.
+
+\term{Mean reversion}
+The property that a quantity drifts back toward a central value rather than
+wandering away indefinitely. It is what stops the Li--Lee country deviation from
+growing without limit.
+
+\term{Cohort-component projection (also Leslie projection)}
+How you turn mortality and fertility into a population forecast. Take the
+population by age, kill off a fraction according to the death rates, move
+everyone up one year of age, add babies according to the birth rates, adjust for
+migration, and repeat. Nothing more complicated than that. It is the standard
+method used by every statistical office in the world.
+
+\term{Total fertility rate (TFR)}
+The average number of children a woman would have over her life at current birth
+rates. Around 4 for The Gambia currently.
+
+\term{Sex ratio at birth}
+How many boys are born per hundred girls. Around 105 nearly everywhere. You need
+it because male and female mortality differ, so you have to track them
+separately.
+
+\term{Net migration}
+Arrivals minus departures. This is the weakest input in any Gambian projection
+because it is volatile and poorly measured, which is why the paper flags it as a
+limitation.
+
+\term{Backtest (out-of-sample validation)}
+Hide part of the data, fit the model to what remains, and check whether it
+predicts the hidden part. We fitted to 1950--2010 and predicted 2011--2023,
+where we already know the answer. Average error 0.65 years, and the true value
+fell inside the 95\% interval in all 13 years.
+
+This is the single most persuasive check in the paper, because it tests the
+model against reality rather than against another model.
+
+\term{Law of total variance}
+The rule that lets you split uncertainty into parts:
+\[
+  \mathrm{Var}(e_0) = \underbrace{\mathbb{E}_r[\mathrm{Var}(e_0 \mid r)]}_{\text{within}}
+  + \underbrace{\mathrm{Var}_r[\mathbb{E}(e_0 \mid r)]}_{\text{between}}
+\]
+Read it as: total uncertainty equals the average uncertainty within each group,
+plus the uncertainty about which group you are in.
+
+Here the "groups" are different reconstructions. The within part is what each
+model reports. The between part is the disagreement between reconstructions,
+which nobody normally reports. We measured the between part and found it small.
+
+\term{Mann--Whitney test}
+A test of whether one group tends to have higher values than another, which does
+not assume the data follows a bell curve. We used it because $\sigma$ values are
+skewed and the groups are small (15 each). It compares ranks rather than
+averages.
+
+\term{$p$-value}
+The probability of seeing a difference this large if there were really no
+difference at all. Ours is below 0.0001, meaning a separation this clean would
+almost never happen by chance. It says the separation is real. It does not say
+the separation is caused by data regime, which is a separate problem discussed
+under confounding.
+
+\term{Confounding}
+When two explanations are tangled together and the data cannot separate them.
+Our registration countries are richer and older as well as better documented. So
+when we see higher $\sigma$, we cannot tell how much comes from the data regime
+and how much from having an older population that experiences flu epidemics and
+heat waves. This is the most serious weakness in the paper, and you should say
+so before anyone else does.
+
+\term{Identifiability and normalisation}
+The Lee--Carter equation has a built-in ambiguity: you could double all the
+$b_x$ values and halve all the $k_t$ values and get exactly the same predictions.
+To pin it down we impose $\sum_x b_x = 1$. But this means $\sigma$, which is
+measured on the $k_t$ scale, is not strictly comparable between countries.
+
+This is why we also report $\sigma / |d|$, which cancels the scale. That version
+gives a ratio of 1.57 rather than 2.90, and it is why the paper claims a range
+of 1.6 to 2.9 rather than a single number.
+
+\term{Horizon}
+How far ahead you are forecasting. Horizon 1 means one year out, horizon 50
+means fifty years out. Uncertainty grows with horizon, and \emph{how fast} it
+grows is the diagnostic used in Section 4.5 of the paper.
+
+\term{Dependency ratio}
+The number of children plus elderly people per 100 working-age adults. It
+matters because dependants consume without earning. Ours falls from 77 to 49,
+which is the "demographic dividend".
+
+% ==================================================================
+\section{The story of the investigation}
+\label{sec:story}
+
+This is the part to learn properly. The paper is not a list of results; it is an
+elimination.
+
+\subsection{The puzzle}
+
+Four methods forecast Gambian $e_0$ in 2074. They agree on the answer, roughly
+73 to 76 years. They disagree wildly on the uncertainty: three say the range is
+three to five years wide, the UN says twenty.
+
+The agreement on the central estimate is genuinely reassuring, because the three
+models treat trend differently and still land in the same place.
+
+The agreement on the width is \emph{not} reassuring, and this is the key insight
+that starts the paper. All three of our models are fitted to the same input
+series. If something about that input makes intervals narrow, all three would
+inherit it and agree with each other while all being wrong together.
+
+\subsection{Attempt 1: is the input data uncertain in a way nobody counts?}
+
+\textbf{The idea.} The Gambian series is a reconstruction. Reconstructions have
+error. Nobody propagates that error into the forecast. So the forecast looks
+more certain than it should.
+
+\textbf{The test.} The UN re-does its reconstruction every few years. WPP 2019,
+2022 and 2024 each re-estimated the same history of the same country, using
+different data and methods. So we fitted the identical model to each revision.
+If reconstruction error matters, the three should disagree substantially.
+
+\textbf{The result.} They barely disagree. Between-reconstruction standard
+deviation is 0.30 to 0.58 years, against a within-model standard deviation of
+1.54 to 1.62. Adding it in widens the interval by 6\% at most, when we needed to
+explain a factor of four to six.
+
+\textbf{Verdict: wrong.}
+
+\textbf{What you must add when you present this.} The revisions are not
+independent. They share source data, methods and the same institution. So them
+agreeing with each other is weak evidence that any of them is right. In fact all
+three sit 13\% above the actual census count. They agree with each other and are
+all wrong together, which is precisely the pattern that this test cannot detect.
+The honest claim is narrower than the original hypothesis: whatever error the
+reconstructions share does not show up as interval width, so refitting across
+revisions cannot recover it.
+
+\subsection{Attempt 2: is the constant-drift assumption to blame?}
+
+\textbf{The idea.} Lee--Carter assumes mortality improves at a fixed rate
+forever. For a country that went from $e_0$ of 31 to 66 in seventy years, that
+seems like a strong assumption. If the true rate of improvement changes and the
+model does not allow for it, the model would be overconfident.
+
+\textbf{The test.} Fit the model to rolling 30-year windows and see whether the
+estimated drift changes. Equal window lengths, so the estimates are comparable.
+
+\textbf{The result.} The drift moves from $-1.06$ to $-1.61$ per year, which
+looks like a lot. But the standard error on any single window's estimate is
+0.214, and the variation across windows has a standard deviation of 0.185. The
+ratio is 0.9. The movement is smaller than the noise. It is consistent with a
+constant drift plus sampling error.
+
+\textbf{Verdict: wrong.}
+
+This is a good example of why you check. The raw numbers looked convincing.
+Comparing them against their own standard errors showed there was nothing there.
+
+\subsection{Attempt 3: does the UN allow for a ceiling that we do not?}
+
+\textbf{The idea.} The UN method assumes mortality improvement slows as it
+approaches a limit, and it is uncertain about where that limit is. A random walk
+has no limit. So the UN carries an extra source of uncertainty that we do not.
+
+\textbf{The test.} This makes a prediction about \emph{shape}. Uncertainty about
+a far-off ceiling should not matter one year from now, but should matter a great
+deal fifty years out. So the ratio between the UN's interval and ours should
+start small and grow.
+
+\textbf{The result.} The ratio does grow, by a factor of 1.27 from short horizons
+to long ones. But it is already 4.1 at one year out, where no ceiling can
+possibly be operating yet. So growth explains about 14\% of the gap, and a
+constant offset explains the other 86\%.
+
+\textbf{Verdict: real, but small.}
+
+\subsection{What the shape told us}
+
+This is the reasoning step that finds the answer, and it is worth being able to
+reproduce.
+
+If the gap were caused by a \emph{mechanism} that operates over long horizons,
+such as a ceiling, the gap would grow with horizon. It does not grow much. The
+gap is a roughly constant multiple at every horizon, including at one year.
+
+A constant multiplier is what a \emph{scale parameter} does. Something is
+multiplying the whole interval by a fixed number at every horizon.
+
+In Lee--Carter, the thing that scales the whole interval is $\sigma$.
+
+So we stopped looking for a mechanism and started looking at $\sigma$.
+
+\subsection{The answer}
+
+$\sigma$ is estimated from the residuals of the fitted series, meaning the
+year-to-year wobble that the trend does not explain. Reconstruction fills gaps
+by interpolating through model life tables, which produces a smooth series by
+construction. A smooth series has small residuals. Small residuals give small
+$\sigma$. Small $\sigma$ gives narrow intervals, at every horizon, by a constant
+factor.
+
+\textbf{The test.} Fit the same model to thirty countries: fifteen with
+long-standing civil registration, fifteen without. If the story is right,
+$\sigma$ should be systematically smaller in the second group.
+
+\textbf{The result.} Median $\sigma$ is 2.95 with registration and 1.02 without,
+a factor of 2.90, with almost no overlap between the groups
+($p < 0.0001$). The Gambia sits at 1.02, at the bottom.
+
+\textbf{Verdict: this is the explanation.}
+
+\subsection{Why the first test failed even though the intuition was right}
+
+You should be able to say this clearly, because it is the most intellectually
+interesting part of the paper.
+
+The original intuition was that reconstruction is responsible. That turned out
+to be correct. But the first test compared reconstructions \emph{against each
+other}, and a comparison like that can only detect the ways in which they
+differ. Smoothing is something all of them do, in much the same way. A bias
+shared by every member of the comparison set is invisible from inside that
+comparison.
+
+Finding it required stepping outside the set, to countries whose data was never
+reconstructed at all.
+
+% ==================================================================
+\section{How to read each figure}
+
+\subsection{Figure 1, reconstruction uncertainty}
+
+Two panels, each showing overlapping histograms. Each histogram is the
+distribution of forecast $e_0$ in 2074 from one WPP revision. The vertical lines
+are the medians.
+
+\textbf{What to look for:} the histograms sit almost on top of each other. That
+is the whole message. If reconstruction choice mattered, they would be
+separated.
+
+\textbf{What to say:} "Each colour is a different UN revision of the same
+history. They land in the same place, so the choice of reconstruction is not
+what makes the intervals narrow."
+
+\subsection{Figure 2, drift stability}
+
+Left panel: the estimated drift for each 30-year fitting window, with error
+bars. Right panel: forecast $e_0$ from each window.
+
+\textbf{What to look for:} in the left panel, the dots move up and down, but the
+error bars on each dot are long enough to cover most of that movement. The
+movement is inside the noise.
+
+\textbf{What to say:} "The drift estimate changes depending on which thirty
+years you use, but not by more than its own uncertainty, so we cannot claim the
+trend is unstable."
+
+\textbf{Warning.} The right panel is confounded and the caption says so. Each
+window forecasts to a different target year, so later windows naturally give
+higher $e_0$. Do not present it as evidence. If someone asks, say it is
+diagnostic only and the drift panel is the one that carries the result.
+
+\subsection{Figure 3, horizon divergence}
+
+Left panel: how wide each method's interval is, plotted against how far ahead it
+is forecasting. Right panel: the UN's width divided by each model's width, again
+against horizon.
+
+\textbf{What to look for:} in the right panel, a perfectly horizontal line would
+mean the gap is a constant multiple at every horizon. The lines tilt upward
+slightly, so there is some growth, but they start high. The starting height is
+the bigger part of the story.
+
+\textbf{What to say:} "If the UN's extra width came from long-run uncertainty,
+these lines would start near one and rise. They start above four and rise only a
+little, so most of the gap is present immediately and is not about the long
+run."
+
+\subsection{Figure 4, volatility comparison}
+
+Left panel: box plots of $\sigma$ for the two groups of countries, with
+individual countries as dots and The Gambia marked with a star. Right panel: the
+same for variance explained by the first component.
+
+\textbf{What to look for:} in the left panel the two boxes barely overlap, and
+The Gambia sits low in the no-registration group. In the right panel the two
+boxes overlap heavily.
+
+\textbf{What to say:} "The left panel is the result: countries without death
+registration have systematically smaller $\sigma$. The right panel is there to
+rule something out. If you measure smoothness a different way, by how much a
+single component explains, the groups do not separate. So it is specifically the
+size of $\sigma$ that differs, not smoothness in general."
+
+Including a panel that shows nothing is deliberate. It closes off an alternative
+explanation, and reviewers notice when you do that.
+
+\textbf{Box plot reminder.} The box covers the middle half of the data, from the
+25th to the 75th percentile. The line inside is the median. The whiskers reach
+out to the furthest points that are not outliers.
+
+% ==================================================================
+\section{How to read each number}
+
+\term{99.3\%} Share of variation in the mortality surface captured by a single
+trend. Justifies using a one-factor model.
+
+\term{0.65 years} Average error in the backtest. Over thirteen years of genuine
+out-of-sample prediction, we were wrong by about eight months on average.
+
+\term{13 of 13} The true value fell inside our 95\% interval in every held-out
+year. Note this is arguably \emph{too} good. With 95\% intervals you would
+expect to miss occasionally, and never missing is itself mild evidence the
+intervals are too wide over short horizons, even though the paper argues they
+are too narrow over long ones. If someone raises this, agree; it is a fair point
+and the honest answer is that thirteen years is too short to tell.
+
+\term{1.62 vs 0.58} Within-model versus between-reconstruction standard
+deviation. The second is about a third of the first, so reconstruction choice is
+a minor contributor.
+
+\term{1.06$\times$} How much wider the interval gets if you propagate
+reconstruction uncertainty. Six percent, against a gap of 400 to 600\%.
+
+\term{0.9$\times$} Drift variation across windows divided by the standard error
+within a window. Below 1 means the variation is smaller than the noise.
+
+\term{4.1 at $h=1$} The UN interval is already 4.1 times wider one year out.
+This single number kills the ceiling explanation, because no long-run mechanism
+can act at one year.
+
+\term{1.27-fold} Growth in the ratio from short to long horizons. Real, but
+small compared with the 4.1 baseline.
+
+\term{Exponents 0.29 to 0.46} How fast each method's uncertainty grows with
+horizon, from fitting $\log(\text{width}) = a + b \log h$. All below 0.5, which
+is what a pure random walk would give, because $e_0$ saturates. Being close to
+each other means the methods accumulate uncertainty at similar rates and differ
+mainly in level.
+
+\term{2.95 vs 1.02} The headline. Median $\sigma$ with and without registration.
+
+\term{2.90$\times$ and 1.57$\times$} The same comparison on the raw scale and on
+the normalisation-invariant scale. We report the effect as bounded between
+these, and claim neither as a point estimate.
+
+\term{$p < 0.0001$} The group separation is not chance. It does not establish
+the cause.
+
+% ==================================================================
+\section{Questions you will be asked}
+\label{sec:questions}
+
+\subsection*{Why Lee--Carter and not something newer?}
+Because it is transparent, it is what the field benchmarks against, and it is
+close to what the UN itself uses. The paper is an argument about a parameter
+inside the model, so using the most standard and best-understood model makes the
+argument cleaner. A more elaborate model would raise the question of whether the
+result is an artefact of the elaboration.
+
+\subsection*{Why not Cairns--Blake--Dowd, or the functional data approach?}
+They exist and are cited. They are mostly designed for countries with long, good
+data, often for pension and annuity work. The paper's problem is the opposite
+situation.
+
+\subsection*{Isn't the UN just being cautious?}
+That was one of the hypotheses, and the horizon analysis is where we tested it.
+Some of the extra width is genuine long-run caution, about 14\%. The rest is
+present at one year out, where caution about the distant future cannot be the
+cause.
+
+\subsection*{How do you know the smoothing causes small $\sigma$, rather than The Gambia genuinely having stable mortality?}
+This is the strongest challenge and the honest answer is that the thirty-country
+comparison is evidence, not proof. Fifteen countries without registration all
+sit low, which is hard to explain as fifteen coincidences of genuinely stable
+mortality, especially since several of them had wars and HIV epidemics. But it
+is not a controlled experiment, and the confounding with income and age
+structure is real. This is exactly why the paper asks for the Farafenni and
+Basse surveillance data, which is directly observed Gambian mortality and would
+settle it.
+
+\subsection*{Your two groups differ in more than data quality.}
+Agreed, and the paper says so before the reader gets there. Registration
+countries are richer and older, and older populations can express mortality
+shocks that young ones cannot. That is why the result is stated as a bound
+rather than a point estimate, and why a matched design is listed as the next
+step.
+
+\subsection*{Why does the normalisation matter?}
+Because $\sigma$ lives on the scale of $k_t$, and $k_t$ is only defined up to a
+convention. Under a different convention $\sigma$ would take a different value
+without anything real having changed. Dividing by the drift cancels the
+convention. It gives a smaller ratio, 1.57, which is why we report the range.
+
+\subsection*{What would change your mind?}
+If $\sigma$ estimated from Farafenni and Basse, which are directly observed,
+came out as low as the reconstructed value, the argument would fail. Being able
+to answer this question is worth more than any individual result.
+
+\subsection*{Why does the census gap matter if the paper is about intervals?}
+Two reasons. It is a practical finding in its own right, since plans built on UN
+figures are working from a base 13\% too high. And it demonstrates that
+reconstructions can be substantially wrong in level while agreeing with each
+other, which is the point that makes the first null result interpretable.
+
+\subsection*{You reported two failed hypotheses. Why keep them in?}
+Because they are what makes the third conclusion credible. Anyone can propose
+that $\sigma$ is the answer. Showing that the two more obvious explanations were
+tested and eliminated is what turns a proposal into a finding. It also stops a
+reviewer from asking whether we checked.
+
+% ==================================================================
+\section{What is genuinely weak}
+
+Say these before anyone else does. Volunteering a limitation reads as
+confidence; being caught by it does not.
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{The confounding.} Data regime is tangled with income and age
+        structure. The fix is a matched design and it has not been run.
+  \item \textbf{No directly observed Gambian mortality.} Everything rests on
+        reconstructions plus a cross-country comparison. Farafenni and Basse
+        would fix this and we have not accessed them yet.
+  \item \textbf{The effect is a range, not a number.} Between 1.6 and 2.9,
+        depending on normalisation.
+  \item \textbf{Thirty countries is a small sample}, chosen by us, and the
+        choice could be questioned.
+  \item \textbf{The backtest never missed}, which over thirteen years is
+        suspicious in the opposite direction and we cannot resolve it.
+  \item \textbf{Migration is a single central scenario}, which is a weak
+        assumption for The Gambia specifically.
+\end{enumerate}
+
+% ==================================================================
+\section{If you only remember five things}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item The Gambia has no death registration, so all its mortality data is
+        modelled rather than observed.
+  \item Forecast intervals from standard models are three to five years wide;
+        the UN says twenty. That gap is the puzzle.
+  \item We eliminated reconstruction disagreement and unstable drift, and found
+        the ceiling explanation accounts for only about a seventh.
+  \item The rest is $\sigma$, the year-to-year volatility, which smoothing
+        removes. Countries with registration have $\sigma$ around 2.95; those
+        without, around 1.02. The Gambia is 1.02.
+  \item Therefore published uncertainty for countries without death registration
+        is too narrow, and the fix is to borrow $\sigma$ from populations where
+        it can actually be measured.
+\end{enumerate}
+
+\end{document}
