@@ -4,12 +4,25 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+% Provides [H], which pins a float exactly where it is written. The tables here
+% are small enough that pinning them costs little, and it stops a reader meeting
+% a table one page before the sentence that introduces it.
+\usepackage{float}
 \usepackage{natbib}
 \usepackage{authblk}
 \usepackage{microtype}
 % Keeps floats inside the section that introduces them, so a figure cannot drift
 % forward past a section heading and leave a half-empty page behind it.
 \usepackage[section]{placeins}
+% placeins only barriers at \section by default. Every result here lives in a
+% subsection, so without this a figure could still drift several subsections
+% forward before finding a home.
+\makeatletter
+\AtBeginDocument{%
+  \expandafter\renewcommand\expandafter\subsection\expandafter{%
+    \expandafter\@fb@secFB\subsection}%
+}
+\makeatother
 \usepackage[font=small,labelfont=bf]{caption}
 % nobottomtitles* stops a section heading from being stranded at the foot of a
 % page with no text beneath it, which is the usual cause of ragged page breaks.
@@ -24,6 +37,9 @@
 \raggedbottom
 
 \bibliographystyle{apalike}
+% apalike's default gap between entries pushed the last two references
+% onto a page of their own. A modest reduction, not a squeeze.
+\setlength{\bibsep}{0.6ex plus 0.2ex}
 % Print-style figures (dark ink on white) take precedence over the dark,
 % transparent web versions, which are invisible on a white page. Regenerate with
 %   ./build.sh figures
@@ -253,7 +269,7 @@ In an out-of-sample backtest fitting only to 1950--2010 and predicting
 falls inside the 95\% interval in all 13 held-out years. The model slightly
 under-predicts the post-2010 improvement.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{Forecast life expectancy at birth in 2074, by method.}
 \label{tab:e0}
@@ -302,7 +318,7 @@ identical native single-age annual grid and requires no harmonisation. Arm~B
 adds the 2019 revision on the abridged five-year grid, with the two modern
 revisions aggregated by exposure weighting and the life table closed at age 85.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{Variance decomposition of forecast $e_0$ in 2074 by source of
 uncertainty.}
@@ -320,7 +336,7 @@ Interval inflation factor         & 1.06$\times$ & 1.02$\times$ \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[tbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\textwidth]{reconstruction_uncertainty.png}
 \caption{Forecast $e_0$ in 2074 under each reconstruction, for both arms.}
@@ -358,7 +374,7 @@ We fit the identical model to rolling 30-year windows. Equal window length makes
 the drift estimates directly comparable, and we compare variation across windows
 against the standard error reported within a window.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{Lee--Carter drift across rolling 30-year fitting windows.}
 \label{tab:drift}
@@ -374,7 +390,7 @@ Ratio                                      & 0.9$\times$ \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[tbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\textwidth]{drift_stability.png}
 \caption{Drift by fitting window with 95\% intervals (left), and forecast $e_0$
@@ -412,7 +428,7 @@ negligible one year out and substantial fifty years out, so the ratio of
 interval widths should grow with horizon. If the two methods instead differ by a
 fixed multiple at every horizon, the explanation lies elsewhere.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{95\% interval width for $e_0$ (years) by forecast horizon.}
 \label{tab:horizon}
@@ -430,7 +446,7 @@ Ratio, UN to classical  & 3.42 & 3.33 & 3.86 & 4.15 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[tbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\textwidth]{horizon_divergence.png}
 \caption{Interval width against horizon (left) and the ratio of the UN width to
@@ -471,7 +487,7 @@ countries with long-standing complete civil registration and fifteen without.
 The fitting window stops before 2020 so that COVID-19 mortality, which is a
 genuine shock in both groups, does not drive the comparison.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{Estimated innovation standard deviation by data regime, thirty
 countries, WPP 2024, 1950--2019.}
@@ -488,7 +504,7 @@ Median $\sigma / |{\rm drift}|$ & 1.31 & 0.84 & 1.57$\times$ \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[tbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\textwidth]{volatility_comparison.png}
 \caption{Estimated $\sigma$ by data regime (left) and variance explained by the
@@ -533,7 +549,7 @@ published medium projection to within 0.3\% to 0.9\% across 2030--2074
 (Table~\ref{tab:engine}). Reproducing the benchmark from the benchmark's own
 inputs establishes that the engine can be trusted to carry alternative inputs.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{Engine validation against the WPP 2024 medium projection.}
 \label{tab:engine}
@@ -555,7 +571,7 @@ Table~\ref{tab:proj} reports the projection re-based on the 2024 census and
 driven by our mortality uncertainty. Re-basing lowers the 2074 figure by
 approximately 0.7 million relative to the UN medium variant.
 
-\begin{table}[tbp]
+\begin{table}[H]
 \centering
 \caption{Projected population of The Gambia, census-based.}
 \label{tab:proj}
