@@ -10,7 +10,10 @@
 \usepackage{xcolor}
 
 \bibliographystyle{apalike}
-\graphicspath{{../figures/}}
+% Print-style figures (dark ink on white) take precedence over the dark,
+% transparent web versions, which are invisible on a white page. Regenerate with
+%   FIGSTYLE=print FIGDIR=figures/print python src/<script>.py
+\graphicspath{{../figures/print/}{../figures/}}
 
 % Draft note macro -- delete all of these before submission.
 \newcommand{\todonote}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
@@ -296,6 +299,15 @@ Interval inflation factor         & 1.06$\times$ & 1.02$\times$ \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{reconstruction_uncertainty.png}
+\caption{Forecast $e_0$ in 2074 under each reconstruction. The distributions sit
+almost on top of one another: the choice of reconstruction barely moves the
+answer.}
+\label{fig:recon}
+\end{figure}
+
 \textbf{The hypothesis is not supported.} Between-reconstruction variation is
 small --- roughly a third to a fifth of within-model variation --- and
 propagating it widens the interval by 6\% at most. It cannot account for a gap
@@ -346,6 +358,15 @@ Ratio                                  & 0.9$\times$ \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{drift_stability.png}
+\caption{Drift by fitting window, with 95\% intervals. The point estimates move
+substantially, but the error bars on any one of them span most of that
+movement.}
+\label{fig:drift}
+\end{figure}
+
 \textbf{This hypothesis is not supported either.} The drift does move across
 windows, from $-1.06$ to $-1.61$ per year, and that movement is visually
 striking. But it is no larger than the sampling error of a single window's
@@ -388,6 +409,16 @@ Ratio, UN / classical   & 3.42 & 3.33 & 3.86 & 4.15 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{horizon_divergence.png}
+\caption{Left: interval width against horizon. Right: the ratio of the UN's
+width to each model's. A flat line would mean a pure constant-factor gap. The
+lines tilt upward --- but they start high, and that starting height is the
+larger part of the story.}
+\label{fig:horizon}
+\end{figure}
 
 The prediction is only partly borne out. The ratio does grow --- averaged across
 the three models it rises 1.27-fold between short ($h \le 15$) and long
@@ -434,6 +465,16 @@ Median $\sigma / |{\rm drift}|$ & 1.31 & 0.84 & 1.57$\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{volatility_comparison.png}
+\caption{Left: estimated $\sigma$ by data regime; the two groups barely overlap,
+and The Gambia sits at the bottom of the reconstructed group. Right: variance
+explained by the first singular component, which does \emph{not} separate the
+groups --- smoothness in that sense is not what distinguishes them.}
+\label{fig:volatility}
+\end{figure}
 
 The separation is large and rank-ordered (Mann--Whitney, registration $>$ no
 registration: $p < 0.0001$). The Gambia sits at $\sigma = 1.02$, 2.90 times

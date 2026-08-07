@@ -17,6 +17,7 @@ Run:  python src/leecarter.py   (fits Gambia both-sex rates, writes figures/)
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +27,7 @@ import figstyle  # noqa: F401  (applies dark, transparent figure style on import
 import wpp_data as w
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG = ROOT / "figures"
+FIG = Path(os.environ.get("FIGDIR", ROOT / "figures"))
 
 
 # --------------------------------------------------------------------------- #

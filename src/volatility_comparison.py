@@ -53,6 +53,7 @@ Out:  data/processed/volatility_comparison.csv
 from __future__ import annotations
 
 import io
+import os
 from pathlib import Path
 
 import numpy as np
@@ -63,7 +64,7 @@ import figstyle  # noqa: F401  (dark, transparent figure style on import)
 from leecarter import fit_lee_carter
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG = ROOT / "figures"
+FIG = Path(os.environ.get("FIGDIR", ROOT / "figures"))
 PROC = ROOT / "data" / "processed"
 
 PINNED_SHA = "2da7768ae64fc74105d3f9e98f9a74d37b62f99a"
@@ -216,7 +217,11 @@ def _figure(out: pd.DataFrame) -> None:
             ax.legend(fontsize=8)
         ax.set_ylabel(lab)
 
-    f.suptitle("Reconstructed mortality series are smoother than observed ones")
+    # Left panel carries the result; the right panel is deliberately included to
+    # show that "smoothness" in the variance-explained sense does NOT separate
+    # the groups. The title must not claim more than the left panel supports.
+    f.suptitle(r"Reconstructed series have far smaller innovation variance $\sigma$"
+               "\n(but similar variance explained by the first component)")
     f.tight_layout()
     f.savefig(FIG / "volatility_comparison.png", dpi=130)
     plt.close(f)

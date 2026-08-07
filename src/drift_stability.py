@@ -37,6 +37,7 @@ Out:  data/processed/drift_stability.csv
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +48,7 @@ import wpp_data as w
 from leecarter import e0_from_mx, fit_lee_carter, forecast_kt
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG = ROOT / "figures"
+FIG = Path(os.environ.get("FIGDIR", ROOT / "figures"))
 PROC = ROOT / "data" / "processed"
 
 WINDOW = 30      # years per fitting window (equal by construction)

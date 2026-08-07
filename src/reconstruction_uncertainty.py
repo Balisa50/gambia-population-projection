@@ -47,6 +47,7 @@ Out:  data/processed/reconstruction_uncertainty.csv
 from __future__ import annotations
 
 import re
+import os
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +58,7 @@ from leecarter import e0_from_mx, fit_lee_carter, forecast_kt
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-FIG = ROOT / "figures"
+FIG = Path(os.environ.get("FIGDIR", ROOT / "figures"))
 PROC = ROOT / "data" / "processed"
 
 N_SIMS = 4000

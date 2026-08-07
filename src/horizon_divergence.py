@@ -50,6 +50,7 @@ Out:  data/processed/horizon_divergence.csv
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -60,7 +61,7 @@ import wpp_data as w
 from leecarter import fit_lee_carter, forecast_e0
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG = ROOT / "figures"
+FIG = Path(os.environ.get("FIGDIR", ROOT / "figures"))
 PROC = ROOT / "data" / "processed"
 
 JUMPOFF = 2023          # last estimate year; horizon h = year - JUMPOFF
