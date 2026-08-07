@@ -1,0 +1,28 @@
+{
+  "revision": "wpp2019",
+  "source_repo": "PPgp/wpp2019",
+  "pinned_sha": "d0c446dbf61f5fa23d3e7fb89253ff7616ef71ca",
+  "source_dir": "data",
+  "grid": "abridged-age x 5-year period",
+  "estimates_end": 2020,
+  "country_code": "270",
+  "downloaded_at_utc": "2026-08-07T01:36:21+00:00",
+  "files": [
+    {
+      "file": "mxM.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2019/d0c446dbf61f5fa23d3e7fb89253ff7616ef71ca/data/mxM.txt",
+      "saved_as": "mxM_GMB.tsv",
+      "n_data_rows": 22,
+      "n_columns": 33,
+      "sha256": "9a788afce3a1f181eacaef20d18d9b4409b9319d4752307518f03098c1d421a0"
+    },
+    {
+      "file": "mxF.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2019/d0c446dbf61f5fa23d3e7fb89253ff7616ef71ca/data/mxF.txt",
+      "saved_as": "mxF_GMB.tsv",
+      "n_data_rows": 22,
+      "n_columns": 33,
+      "sha256": "812e304e9b83cef12d7468f266d3652d0a4796668846fccdf72a92358e8544fe"
+    }
+  ]
+}

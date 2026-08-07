@@ -1,0 +1,52 @@
+{
+  "revision": "wpp2022",
+  "source_repo": "PPgp/wpp2022",
+  "pinned_sha": "9442c8f8cb3c32937f9a00039830ec50374e329f",
+  "source_dir": "data-raw",
+  "grid": "single-age x single-year",
+  "estimates_end": 2021,
+  "country_code": "270",
+  "downloaded_at_utc": "2026-08-07T01:34:51+00:00",
+  "files": [
+    {
+      "file": "mxB.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2022/9442c8f8cb3c32937f9a00039830ec50374e329f/data-raw/mxB.txt",
+      "saved_as": "mxB_GMB.tsv",
+      "n_data_rows": 101,
+      "n_columns": 154,
+      "sha256": "465d656251b489284033fd56b5cd796676dd5f3fd40b34b0fb869287ed6a9e71"
+    },
+    {
+      "file": "mxM.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2022/9442c8f8cb3c32937f9a00039830ec50374e329f/data-raw/mxM.txt",
+      "saved_as": "mxM_GMB.tsv",
+      "n_data_rows": 101,
+      "n_columns": 154,
+      "sha256": "13d38cdbfa96b40686ed1b704a7bddea8f4a591391da4ecd95bc7a82b597af85"
+    },
+    {
+      "file": "mxF.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2022/9442c8f8cb3c32937f9a00039830ec50374e329f/data-raw/mxF.txt",
+      "saved_as": "mxF_GMB.tsv",
+      "n_data_rows": 101,
+      "n_columns": 154,
+      "sha256": "e561e4061b849f5d3dc8050d9b7c03883d719fb9aa8e4fb9443ca913cbabb492"
+    },
+    {
+      "file": "popM.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2022/9442c8f8cb3c32937f9a00039830ec50374e329f/data-raw/popM.txt",
+      "saved_as": "popM_GMB.tsv",
+      "n_data_rows": 101,
+      "n_columns": 76,
+      "sha256": "f835528357ce3a625543451b6ede679cee96be65c061c2c7382324b7ca422c06"
+    },
+    {
+      "file": "popF.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2022/9442c8f8cb3c32937f9a00039830ec50374e329f/data-raw/popF.txt",
+      "saved_as": "popF_GMB.tsv",
+      "n_data_rows": 101,
+      "n_columns": 76,
+      "sha256": "d3ebe64a7dd9abe559d8297c58fea8bf0542db997479984beb7611e34be575fb"
+    }
+  ]
+}

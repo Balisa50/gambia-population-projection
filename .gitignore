@@ -13,6 +13,17 @@ data/raw/wpp2024/*
 data/raw/wpp2024_refgroup/*
 !data/raw/wpp2024_refgroup/*.tsv
 !data/raw/wpp2024_refgroup/_refgroup.json
+# Earlier WPP revisions, used as alternative reconstructions of the same
+# mortality history. Same reasoning: small Gambia-only extracts, committed so
+# the reconstruction-uncertainty experiment reproduces without a network call.
+!data/raw/wpp2022/
+data/raw/wpp2022/*
+!data/raw/wpp2022/*.tsv
+!data/raw/wpp2022/_manifest.json
+!data/raw/wpp2019/
+data/raw/wpp2019/*
+!data/raw/wpp2019/*.tsv
+!data/raw/wpp2019/_manifest.json
 
 # Python
 __pycache__/
@@ -43,3 +54,10 @@ Thumbs.db
 *.log
 *.out
 reports/_build/
+
+# LaTeX build artifacts (the PDF itself is committed - it is the deliverable)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
