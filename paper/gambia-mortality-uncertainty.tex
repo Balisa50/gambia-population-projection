@@ -662,6 +662,37 @@ scenario analysis is a priority for revision. The country comparison in
 Section~\ref{sec:volatility} is observational and its limitations are set out in
 that section and in the discussion.
 
+\section{Conclusion}
+\label{sec:conclusion}
+
+Mortality forecasts for countries without death registration report prediction
+intervals several times narrower than those of the United Nations for the same
+quantity. Three candidate explanations were examined here. Disagreement between
+successive reconstructions of the same history is small relative to model
+uncertainty, and propagating it widens the interval by at most 6\%. Drift
+estimated on rolling windows is stable to within its own standard error. The
+absence of a long-run asymptote in random-walk extrapolation accounts for
+roughly 14\% of the gap. The residual is multiplicative and independent of
+horizon, which locates it in the innovation standard deviation rather than in
+any of the three.
+
+Across thirty countries that parameter is roughly three times larger where
+civil registration is complete than where it is not, and The Gambia sits at the
+low end. The evidence is consistent with reconstruction suppressing the
+short-term variation from which the parameter is estimated, so that a series
+smoothed during its construction yields a model confident in proportion to the
+smoothing. A normalisation-invariant comparison gives a smaller separation, and
+the two country groups differ in income and age structure as well as in
+registration completeness, so the mechanism is bounded rather than established.
+Separating it would need a matched design.
+
+The practical consequence is that an interval reported for a country without
+death registration should not be read at face value, and the narrower it is,
+the less it should be trusted. For The Gambia specifically, re-basing a
+validated cohort-component projection on the 2024 census lowers the projected
+2074 population from 5.35 to 4.66 million, with a 95\% interval of 4.35 to 4.98
+million.
+
 \section{Reproducibility}
 \label{sec:repro}
 All code, pinned data extracts and figures are available at
