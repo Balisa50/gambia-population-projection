@@ -16,7 +16,7 @@ years wide. All four methods agree on the central estimate to within about two
 years, so the disagreement is entirely about how much confidence the estimate
 deserves.
 
-For a country with no death registration, the difference between those two
+For a country where death registration is incomplete, the difference between those two
 answers has practical consequences for anyone planning schools, clinics or
 pensions. My question is where the discrepancy comes from.
 
@@ -43,7 +43,7 @@ places The Gambia at 2.73 million in 2023 while the census counted 2.42 million,
 about 13% lower. Re-based on the census, the 2074 projection falls from the UN's
 5.35 million to 4.66 million, with a 95% interval of 4.35 to 4.98 million. Plans
 calibrated to the figures currently in circulation are working from a base that
-is too high.
+is above the census count.
 
 **The obvious explanation for the narrow intervals is wrong.** The Gambian
 mortality series is a reconstruction rather than a record, so the natural

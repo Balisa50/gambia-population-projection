@@ -16,11 +16,11 @@ projects The Gambia's population at about 4.7 million by 2074, somewhere between
 
 ## Three things worth knowing
 
-**1. The UN's current figures are about 13% too high for The Gambia.**
+**1. The 2024 census counted about 13% fewer people than the UN estimate.**
 The UN put the 2023 population near 2.73 million. The 2024 census counted 2.42
-million. The UN's projection was finished before the census came out, so any plan
-built on UN numbers is working with roughly 300,000 too many people today, and
-about 0.7 million too many by 2074 (5.35 million in the UN's version against 4.66
+million. The UN's projection was finished before the census came out, so a plan
+built on UN numbers starts from roughly 300,000 more people than the census counted, and
+about 0.7 million more by 2074 (5.35 million in the UN's version against 4.66
 million here). National plans should be re-based on the census.
 
 **2. The Gambia is entering its demographic dividend.**

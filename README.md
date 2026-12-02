@@ -1,9 +1,9 @@
 # The Gambia 2074: a population projection built on the new census
 
-An independent forecast of The Gambia's population out to 2074. It is built on
-the 2024 census, it uses the same mortality methods the UN relies on, and it
-comes with honest uncertainty ranges. Everything here runs from public data, so
-anyone can check it.
+An independent projection of The Gambia's population to 2074. It is built on
+the 2024 census, uses the Lee-Carter family of mortality models, and reports
+uncertainty ranges alongside every estimate. Everything runs from public data,
+so the results can be checked and reproduced.
 
 > An independent research project. BSc Statistics, KNUST. Abdoulie Balisa.
 > Read the plain-language write-up: https://balisa50.github.io/research/gambia-2074
@@ -12,46 +12,49 @@ anyone can check it.
 
 ## What this is
 
-The Gambia has no working death-registration system. Most deaths are never
-recorded, so the country does not appear in the
-[Human Mortality Database](https://www.mortality.org/), and its future
-population is mostly guesswork. The only figures around come from the UN, and
-those were finished before the country ran its first digital census in 2024. So
-I rebuilt the forecast from scratch on the census, and checked it against the
-UN's own numbers.
+Death registration in The Gambia is still incomplete, so there is no long
+national series of recorded deaths by age, and the country is not included in
+the [Human Mortality Database](https://www.mortality.org/), the usual starting
+point for mortality forecasting. The main published projections come from the
+UN, and those were finalised before the country's first digital census in 2024.
+This project builds an independent projection from the census and compares it
+with the UN's figures.
 
-The interesting part is the constraint. You cannot just fit a mortality model to
-a country with no death data and call it a day. So the real question became this:
-how do you build a credible, uncertainty-aware projection when the data is thin,
-and how much does the answer depend on which method you pick?
+The central difficulty is the data. A mortality model fitted to a reconstructed
+series inherits the assumptions of that reconstruction. So the question became:
+how can a credible projection, with honest uncertainty, be built when the data
+is limited, and how much does the answer depend on the method chosen?
 
 ## What I found
 
-1. **The UN is about 13% too high.** It puts The Gambia at 2.73M in 2023; the
-   2024 census counted about 2.42M. Re-basing on the census brings the 2074
-   projection down from 5.35M to **4.66M** (range 4.35 to 4.98M).
+1. **The census count is about 13% below the UN estimate.** The UN puts The
+   Gambia at 2.73M in 2023; the 2024 census counted about 2.42M. The UN figures
+   were finalised before the census and include an upward adjustment for
+   under-counting. Re-basing on the census brings the 2074 projection from
+   5.35M to **4.66M** (95% range 4.35 to 4.98M).
 2. **Mortality has improved a lot, and the model captures it.** Life expectancy
    rose from 31 years in 1950 to 66 in 2023. Trained only on data up to 2010, the
    model predicted 2011 to 2023 with about 0.65 years of error.
-3. **All three methods give tighter ranges than the UN.** That gap is a finding
-   in itself. The UN's wide band reflects long-run structural uncertainty that
-   simple trend models tend to miss.
+3. **All three methods give narrower ranges than the UN.** The UN's wider band
+   reflects long-run structural uncertainty that simple trend models tend to
+   miss, so the narrower ranges here should not be read as greater precision.
 4. **The country is entering its demographic dividend.** The total dependency
    ratio falls from 77 to about 49, even as old-age dependency roughly triples
    (5.4 to 17.8 per 100 working-age adults).
-5. **I found out why the ranges are so narrow, after two wrong guesses.** It is
+5. **Why the ranges are narrow, after two explanations were ruled out.** It is
    not that different reconstructions disagree (they agree closely, on both
    trend and level). It is not an unstable drift held constant (it moves less
    than its own standard error). It is only slightly the missing long-run
    ceiling in a random walk (about a seventh of the gap). It is that **sigma,
    the innovation volatility that scales the whole interval, is estimated from a
    series whose shocks have been smoothed away.** Across 30 countries, those
-   with real death registration have median sigma 2.95; those without, 1.02.
-   The Gambia is at 1.02.
-6. **Reconstructions agreeing is not the same as being right.** The revisions
-   agree closely with each other while sitting 13% above the census. And the
-   thing they all get wrong - smoothness - is invisible if you only compare them
-   to each other. That is why the first experiment came back null.
+   with complete death registration have median sigma 2.95; those with
+   incomplete registration, 1.02. The Gambia is at 1.02. The two groups also
+   differ in income and age structure, so this is an association, not a proof.
+6. **Agreement between reconstructions is not evidence that they are right.**
+   The revisions agree closely with each other while sitting 13% above the
+   census, and a property they share, smoothness, cannot be seen by comparing
+   them only with each other. That is why the first experiment found no effect.
 
 ## The data
 
@@ -120,8 +123,7 @@ team's data package, so re-running gives the exact same inputs.
 
 I have not yet compared the model against the published life tables from the
 Farafenni and Basse sites, or against the Global Burden of Disease estimates.
-Both need data I have to extract by hand, so they are listed as honest next steps
-rather than skipped quietly. See [`docs/03-validation.md`](docs/03-validation.md).
+Both need data extracted by hand, so they are listed here as next steps. See [`docs/03-validation.md`](docs/03-validation.md).
 
 ## Licence and data
 

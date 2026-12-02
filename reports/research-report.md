@@ -41,7 +41,7 @@ point for this work.
 
 This project takes that limitation as the question rather than working around it.
 How do you build a credible projection, with honest uncertainty, for a country
-with no death registration, and how much do the conclusions depend on the method
+with incomplete death registration, and how much do the conclusions depend on the method
 and on which census you trust? It makes four contributions: an independent
 projection re-based on the new census; a like-for-like comparison of three
 mortality methods with their uncertainty; a projection engine checked against the
