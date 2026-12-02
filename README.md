@@ -22,7 +22,7 @@ with the UN's figures.
 
 The central difficulty is the data. A mortality model fitted to a reconstructed
 series inherits the assumptions of that reconstruction. So the question became:
-how can a credible projection, with honest uncertainty, be built when the data
+how can a credible projection, with realistic uncertainty, be built when the data
 is limited, and how much does the answer depend on the method chosen?
 
 ## What I found
@@ -32,7 +32,7 @@ is limited, and how much does the answer depend on the method chosen?
    were finalised before the census and include an upward adjustment for
    under-counting. Re-basing on the census brings the 2074 projection from
    5.35M to **4.66M** (95% range 4.35 to 4.98M).
-2. **Mortality has improved a lot, and the model captures it.** Life expectancy
+2. **Mortality has improved substantially, and the backtest suggests the model tracks it.** Life expectancy
    rose from 31 years in 1950 to 66 in 2023. Trained only on data up to 2010, the
    model predicted 2011 to 2023 with about 0.65 years of error.
 3. **All three methods give narrower ranges than the UN.** The UN's wider band
