@@ -27,7 +27,7 @@ is limited, and how much does the answer depend on the method chosen?
 
 ## What I found
 
-1. **The census count is about 13% below the UN estimate.** The UN puts The
+1. **The UN estimate is about 13% above the census count.** The UN puts The
    Gambia at 2.73M in 2023; the 2024 census counted about 2.42M. The UN figures
    were finalised before the census and include an upward adjustment for
    under-counting. Re-basing on the census brings the 2074 projection from
@@ -35,9 +35,9 @@ is limited, and how much does the answer depend on the method chosen?
 2. **Mortality has improved substantially, and the backtest suggests the model tracks it.** Life expectancy
    rose from 31 years in 1950 to 66 in 2023. Trained only on data up to 2010, the
    model predicted 2011 to 2023 with about 0.65 years of error.
-3. **All three methods give narrower ranges than the UN.** The UN's wider band
-   reflects long-run structural uncertainty that simple trend models tend to
-   miss, so the narrower ranges here should not be read as greater precision.
+3. **All three methods give narrower ranges than the UN.** Which width is right
+   is still open (see point 5), so the narrower ranges here should not be read
+   as greater precision.
 4. **The country is entering its demographic dividend.** The total dependency
    ratio falls from 77 to about 50, even as old-age dependency roughly triples
    (5.4 to 17.8 per 100 working-age adults).

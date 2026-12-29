@@ -23,8 +23,8 @@ through a cohort-component projection that reproduces the UN's own output to wit
 above the 2024 census, so re-basing on the census lowers the 2074 population from
 the UN's 5.35 million to 4.66 million (range 4.35 to 4.98 million). Second, all
 three of my mortality models give much tighter forecast ranges than the UN's
-hierarchical method, which suggests the UN's width is dominated by structural model
-uncertainty that simple extrapolation does not capture. The projection shows the
+hierarchical method. Differences that build up over the forecast explain only about
+14% of that gap, and which width is right for The Gambia is still open. The projection shows the
 country entering its demographic-dividend window, with the total dependency ratio
 falling from 77 to about 50, even as old-age dependency triples.
 
@@ -110,7 +110,7 @@ numbers were finished before the census came out, so they need revising downward
 Lee-Carter fits the country's history well: the first component explains 99.3% of
 the variation. Life expectancy rose from 31.2 years in 1950 to 65.9 in 2023.
 Trained only on data up to 2010 and asked to predict 2011 to 2023, the model was
-off by 0.65 years on average, and the truth fell inside its 95% range in every one
+off by 0.65 years on average, and the UN estimate fell inside its 95% range in every one
 of those years.
 
 Forecast life expectancy in 2074, by method:
@@ -123,10 +123,11 @@ Forecast life expectancy in 2074, by method:
 | UN WPP (hierarchical Bayesian) | 73.2 | 63.5 to 83.4 |
 
 All three of my models agree closely on the middle value, around 75, but produce
-ranges about two to five years wide. The UN's range is about 20 years wide. That
-difference is a real finding: the UN's width reflects uncertainty about the
-long-run pace of mortality decline that single-method extrapolation,
-even a Bayesian one, does not represent.
+ranges about two to five years wide. The UN's range is about 20 years wide. Doubt
+about the long-run pace of mortality decline explains only about 14% of the
+difference. Most of it is already there in the first year of the forecast. Which
+width is right for The Gambia is still open; the working paper in `paper/` tests
+the possible reasons in thirty countries.
 
 ### 4.3 Population projection
 Fed the UN's own inputs, the engine reproduces the UN's projection to within 0.3 to
@@ -156,10 +157,10 @@ dependency that can deliver a real dividend if the growing working-age populatio
 finds productive work. At the same time, old-age dependency tripling points to a
 need for pension and health capacity that barely exists today.
 
-On the methods, the fact that three related models land on a narrow range for
-life expectancy, well inside the UN's, suggests that conventional mortality
-forecasting may understate long-run uncertainty for data-sparse countries, and
-that the UN's wider ranges are doing useful work.
+On the methods, three related models land on a narrow range for life expectancy,
+well inside the UN's. They may be too confident. In a 29-year backtest across
+thirty countries, 95% Lee-Carter ranges covered only 73% of years on average where
+deaths are registered, and 51% where they are not.
 
 ## 6. Limitations
 
