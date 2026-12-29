@@ -1,0 +1,115 @@
+{
+  "primary": {
+    "no_registration": 3.8450169365894764,
+    "registration": 1.9205159795375155,
+    "contrast": 2.002074951501005,
+    "ci95": [
+      1.615,
+      2.28
+    ],
+    "p_one_sided": 4.06701403799178e-05
+  },
+  "log_split": {
+    "total": 0.6419632668835846,
+    "un_part": 0.5074577823263746,
+    "lee_carter_part": 0.13450548455721023
+  },
+  "log_split_ci95_post_hoc": {
+    "un_part": [
+      0.472,
+      0.544
+    ],
+    "lee_carter_part": [
+      -0.074,
+      0.338
+    ]
+  },
+  "by_horizon": {
+    "1": {
+      "no_registration": 3.449972108217681,
+      "registration": 1.9583058464252157,
+      "contrast": 1.7617126122129614,
+      "ci95": [
+        1.572,
+        2.153
+      ],
+      "p_one_sided": 0.00015393173058997204
+    },
+    "10": {
+      "no_registration": 3.7264292116783193,
+      "registration": 1.935044399786162,
+      "contrast": 1.9257590224235268,
+      "ci95": [
+        1.609,
+        2.276
+      ],
+      "p_one_sided": 6.782113140783242e-05
+    },
+    "25": {
+      "no_registration": 3.9121666921460023,
+      "registration": 1.887541037326034,
+      "contrast": 2.072626032909003,
+      "ci95": [
+        1.662,
+        2.373
+      ],
+      "p_one_sided": 2.868531504244278e-05
+    },
+    "50": {
+      "no_registration": 4.106510591725718,
+      "registration": 2.001535711755653,
+      "contrast": 2.0516799013911573,
+      "ci95": [
+        1.702,
+        2.54
+      ],
+      "p_one_sided": 1.6783775420770323e-05
+    }
+  },
+  "fit_to_2023": {
+    "no_registration": 3.4954583859321233,
+    "registration": 1.6864130443151133,
+    "contrast": 2.0727178301397093,
+    "ci95": [
+      1.677,
+      3.035
+    ],
+    "p_one_sided": 3.0758193705482895e-06
+  },
+  "medians": {
+    "un_width": {
+      "no registration": 9.217235429522946,
+      "registration": 5.556429082445554
+    },
+    "lc_width": {
+      "no registration": 2.4285999717440494,
+      "registration": 2.8064213987499307
+    },
+    "sigma": {
+      "no registration": 1.0172647352186717,
+      "registration": 2.9532229636867613
+    },
+    "e0_2019": {
+      "no registration": 61.05488183599269,
+      "registration": 82.73015194714624
+    },
+    "backtest_coverage": {
+      "no registration": 0.4482758620689655,
+      "registration": 0.9310344827586207
+    }
+  },
+  "mean_coverage": {
+    "no registration": 0.5080459770114942,
+    "registration": 0.7310344827586206
+  },
+  "spearman_sigma_ratio": {
+    "no registration": [
+      -0.825,
+      0.00015323557090564586
+    ],
+    "registration": [
+      -0.9285714285714284,
+      5.867938270803352e-07
+    ]
+  }
+}

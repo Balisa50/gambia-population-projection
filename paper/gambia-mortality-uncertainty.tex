@@ -51,8 +51,9 @@
 \renewcommand{\textfraction}{0.15}
 \renewcommand{\floatpagefraction}{0.70}
 
-\title{Reconstructed Mortality Series Understate Forecast Uncertainty:\\
-       Evidence from The Gambia and Thirty Countries}
+\title{Why Are Mortality Forecast Intervals Narrow\\
+       When the Input Series Is Reconstructed?\\
+       \large Evidence from The Gambia and Thirty Countries}
 
 \author[1]{Abdoulie Balisa}
 \affil[1]{Department of Statistics and Actuarial Science,
@@ -65,30 +66,31 @@
 
 \begin{abstract}
 \noindent
-Mortality models applied to countries without death registration produce
-prediction intervals that appear implausibly narrow. For The Gambia, classical
+Mortality models fitted to reconstructed series can give much narrower
+prediction intervals than the United Nations projections. For The Gambia, classical
 Lee--Carter, a Bayesian Poisson Lee--Carter and the Li--Lee coherent extension
-all place life expectancy in 2074 within an interval three to five years wide,
+all place life expectancy in 2074 within an interval about two to five years wide,
 against roughly twenty years for the United Nations projection. This paper asks
-why. Three candidate explanations are tested and the first two are rejected.
-Fitting the same model to three successive World Population Prospects revisions,
-which are independent re-estimates of the same history, gives a
+why the two differ. It does not establish which width is correct. Three candidate explanations are tested and the first two are not supported.
+Fitting the same model to three successive World Population Prospects revisions gives a
 between-reconstruction standard deviation of 0.30 to 0.58 years against a
 within-model standard deviation of 1.54 to 1.62 years, so propagating it widens
 the interval by at most 6\%. Drift estimated on rolling equal-length windows
 varies by no more than its own standard error (ratio 0.9). A horizon analysis
-shows that the absence of a long-run asymptote in random-walk extrapolation
-accounts for roughly 14\% of the gap: the ratio of interval widths is already
+attributes roughly 14\% of the gap to differences that build up with horizon,
+such as uncertainty about the long-run pace of improvement: the ratio of interval widths is already
 4.1 at a one-year horizon and grows only 1.27-fold over the following fifty
-years. The residual gap is multiplicative and independent of horizon, which
-points to the innovation standard deviation $\sigma$. Across thirty countries,
+years. The rest of the gap is close to a constant multiple, which made the
+innovation standard deviation $\sigma$ the natural suspect. Across thirty countries,
 median $\sigma$ is 2.95 where civil registration is complete and 1.02 where it
-is not (Mann--Whitney $p < 0.0001$); The Gambia sits at 1.02. A
-normalisation-invariant version of the same comparison gives a smaller
-separation (1.57-fold), so the effect is bounded rather than pinned. The
-evidence is consistent with reconstruction removing the short-term variation
-from which $\sigma$ is estimated, though the country groups also differ in
-income and age structure and a matched design would be needed to separate these.
+is not (Mann--Whitney $p < 0.0001$); The Gambia sits at 1.02. A direct test
+gives that explanation only limited support. The UN interval is 3.85 times as wide
+as the Lee--Carter interval without registration and 1.92 times with it, but 79\%
+of this contrast comes from the UN intervals being wider in those countries, and
+the part due to narrower Lee--Carter intervals cannot be distinguished from zero.
+In a 29-year backtest, 95\% Lee--Carter intervals covered 73\% of years on average
+even in countries with registration, which suggests that narrow intervals are not
+specific to reconstructed data.
 Separately, re-basing a validated cohort-component projection on the 2024 census
 lowers the projected 2074 population from 5.35 to 4.66 million (95\% interval
 4.35 to 4.98 million).
@@ -109,7 +111,7 @@ as much as on its central estimate.
 For countries with complete vital registration, mortality forecasting rests on a
 mature methodology that begins with the log-bilinear model of \citet{lee1992}
 and has been extended in many directions since \citep{booth2008}. That
-literature assumes an input most of the world does not have: a long, directly
+literature was developed on an input many countries do not have: a long, directly
 observed series of age-specific death rates. Where registration is incomplete or
 absent, the input series is instead reconstructed. It is assembled from census
 age distributions, sibling and orphanhood histories in surveys, sample
@@ -122,24 +124,27 @@ carrying its own error, so the natural suspicion is that treating it as an
 observation discards that error and produces intervals that are too narrow. This
 paper tests that suspicion and does not find support for it. It then tests
 whether the constant-drift assumption in random-walk extrapolation is
-responsible, and again finds no support. A third explanation, the absence of a
-long-run asymptote in the random walk, is supported but accounts for only a
-small share of the discrepancy. What remains is a multiplicative offset that is
-present at the shortest horizons, and Section~\ref{sec:volatility} locates it in
-the innovation variance.
+responsible, and again finds no support. A third explanation, uncertainty about the
+long-run pace of improvement, is supported but accounts for only a small share of
+the discrepancy. What remains is a multiplicative offset that is present at the
+shortest horizons, and Section~\ref{sec:volatility} examines the innovation
+variance as its source. Section~\ref{sec:widthtest} tests that idea directly and
+finds that most of the difference between countries lies in the UN intervals.
 
-Two of the four results reported here are null. This is deliberate. The interval
+Two of the explanations tested here are not supported, and a third is supported
+only in part. This is deliberate. The interval
 gap documented in Table~\ref{tab:e0} admits several plausible explanations, and
 establishing which of them fail against evidence is what makes the surviving
 explanation informative.
 
-The Gambia is a useful case for this question. It has no functioning death
-registration and does not appear in the Human Mortality Database. It has two
+The Gambia is a useful case for this question. Its death registration is
+incomplete and it does not appear in the Human Mortality Database. It has two
 long-running demographic surveillance sites, Farafenni from 1981 and Basse from
 2007, which provide empirical mortality data over a limited geography
 \citep{jasseh2015, basse2025}. In 2024 it completed its first fully digital
 census, which became available after the current UN projection round was
-finalised and therefore serves as an out-of-sample check on the reconstruction.
+finalised and therefore offers an outside check on the population level of the
+reconstruction.
 
 The paper makes the following contributions.
 
@@ -149,29 +154,72 @@ The paper makes the following contributions.
         produced by the UN hierarchical Bayesian method
         \citep{raftery2012, alkema2011, sevcikova2016}
         (Section~\ref{sec:mortality}).
-  \item It tests and rejects the hypothesis that the gap arises because
+  \item It tests, and finds no support for, the hypothesis that the gap arises because
         reconstruction uncertainty goes unpropagated
         (Section~\ref{sec:reconstruction}).
-  \item It tests and rejects the hypothesis that the gap arises from an unstable
+  \item It tests, and finds no support for, the hypothesis that the gap arises from an unstable
         drift treated as constant (Section~\ref{sec:drift}).
-  \item It shows by horizon analysis that the structural explanation accounts
-        for about 14\% of the gap, the remainder being independent of horizon
+  \item It shows by horizon analysis that growth with horizon accounts for
+        about 14\% of the gap, the remainder being close to a constant multiple
         (Section~\ref{sec:horizon}).
-  \item It locates the residual offset in the innovation standard deviation and
-        shows across thirty countries that this parameter is systematically
-        smaller where the mortality series is reconstructed
+  \item It examines the innovation standard deviation as the source of the
+        remaining offset and shows across thirty countries that this parameter
+        is smaller where the mortality series is reconstructed
         (Section~\ref{sec:volatility}).
+  \item It tests that explanation directly by comparing Lee--Carter and UN
+        interval widths in the same thirty countries, and finds that it accounts
+        for little of the contrast between them (Section~\ref{sec:widthtest}).
   \item It validates a cohort-component projection engine against the UN
-        projection and produces an independent projection for The Gambia
+        projection and produces a separate projection for The Gambia
         anchored on the 2024 census
         (Sections~\ref{sec:engine} and \ref{sec:projection}).
 \end{enumerate}
 
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Are Lee--Carter intervals too narrow?}
+The evidence is mixed. \citet{lihardytan2009} describe the intervals as known to
+be excessively narrow, attribute this mainly to the rigid structure of the
+model, and propose an extension that allows for heterogeneity within each
+age-period cell. \citet{leemiller2001} evaluated the method on historical data
+for the United States. The realised life expectancy fell inside the 95\%
+interval 97\% of the time overall, but the intervals were too broad at horizons
+up to 40 years and too narrow after 50. Both studies use countries with long
+registered series. A narrow interval is therefore not by itself proof of error,
+and the direction of any error may depend on horizon.
+
+\paragraph{Limited data.}
+\citet{lilee2004} show that the method can be applied with few observations at
+uneven intervals. They find that the central forecast depends mainly on the
+first and last observation, and that with only three data points the estimate of
+uncertainty is itself highly uncertain. Their setting is a series with few
+observations. The setting here is different: the Gambian series has a value for
+every year, but those values are the output of a model.
+
+\paragraph{The United Nations approach.}
+\citet{raftery2013} model male life expectancy directly as a random walk whose drift
+depends on the current level through a double-logistic function. Parameters
+differ by country and are drawn from a common distribution, so each country
+borrows strength from the others, and the spread of the random term varies with
+the level of life expectancy. In a ten-year out-of-sample test, their 80\%
+intervals contained the observed value about 80\% of the time.
+\citet{raftery2012} combine these projections with probabilistic fertility
+projections \citep{alkema2011}. Two features matter here. The size of the random
+term is informed by many countries rather than by one series, and the long-run
+rate of improvement is treated as uncertain.
+
+\paragraph{This paper.}
+We are not aware of a study that compares the innovation variance of
+Lee--Carter between registered and reconstructed series, though our search was
+not systematic. That comparison, and the test of whether it
+carries through to interval widths, are the paper's main additions.
+
 \section{Data}
 \label{sec:data}
 
-All inputs are public and retrieval is version-pinned, so the analysis
-reproduces exactly.
+All inputs are public and retrieval is version-pinned, so a rerun starts from
+identical inputs.
 
 \paragraph{UN World Population Prospects 2024.}
 Single-age death rates for 1950--2100, single-age population for 1949--2023,
@@ -191,10 +239,11 @@ The Gambia Bureau of Statistics enumerated approximately 2{,}422{,}712 persons,
 with 40.8\% aged under 15 and 3.0\% aged 65 and over \citep{gbos2024}. This
 supplies the projection base population.
 
-\paragraph{Validation sources.}
-The 2013 and 2019--20 Demographic and Health Surveys \citep{dhs2019}, and
-published life tables from the Farafenni and Basse surveillance sites
-\citep{jasseh2015, basse2025}.
+\paragraph{Sources not yet used.}
+The 2013 and 2019--20 Demographic and Health Surveys \citep{dhs2019} and
+published results from the Farafenni and Basse surveillance sites
+\citep{jasseh2015, basse2025} could provide an empirical check on the mortality
+series. No result in this paper uses them.
 
 \paragraph{Status of the mortality series.}
 The WPP series for The Gambia is a reconstruction rather than a record. It is
@@ -255,9 +304,11 @@ uncertainty together with the UN fertility uncertainty.
 WPP places The Gambia at 2{,}728{,}905 in 2023, approximately 13\% above the
 2024 census count of 2{,}422{,}712. The UN series also runs above every previous
 Gambian census. Because the WPP 2024 round was finalised before census results
-became available, the discrepancy is informative rather than contradictory. It
-provides an out-of-sample measurement of reconstruction error in the level of
-the population.
+became available, the UN
+figure could not have taken it into account. The gap cannot be read entirely as
+error in the UN series. A census can miss people, the UN adjusts for
+under-counting, and we have no post-enumeration estimate of coverage for 2024.
+The true population may lie between the two figures.
 
 \subsection{Mortality fit and forecast}
 \label{sec:mortality}
@@ -267,7 +318,10 @@ and estimated life expectancy rises from 31.2 years in 1950 to 65.9 in 2023.
 In an out-of-sample backtest fitting only to 1950--2010 and predicting
 2011--2023, mean absolute error in life expectancy is 0.65 years and the target
 falls inside the 95\% interval in all 13 held-out years. The model slightly
-under-predicts the post-2010 improvement.
+under-predicts the post-2010 improvement. This test gives no sign that the
+intervals are too narrow at horizons of up to 13 years. The 13 years come from a
+single forecast path, so they are not independent, and they say nothing about
+the 50-year horizon.
 
 \begin{table}[H]
 \centering
@@ -286,20 +340,20 @@ UN WPP (hierarchical Bayes)  & 73.2 & 63.5--83.4 \\
 \end{table}
 
 Table~\ref{tab:e0} sets out the problem the rest of the paper addresses. Three
-methodologically distinct models agree on the central estimate to within 0.8
-years and all three produce intervals three to five years wide. The UN interval
-is approximately twenty years wide, a factor of four to six.
+variants of Lee--Carter agree on the central estimate to within 0.8 years and
+produce intervals 2.4 to 4.8 years wide. The UN interval is approximately twenty
+years wide, about four to eight times as much.
 
-Agreement between the three models on the central estimate is reassuring, since
-they are independent in their treatment of trend. Their agreement on interval
-width is less informative, because all three are fitted to the same input
-series.
+Agreement between the three should not be given much weight. The classical and
+Bayesian versions both extrapolate $k_t$ as a random walk with drift, the
+coherent version extends the same model, and all three use the Gambian series
+from the same source.
 
 \subsection{Reconstruction uncertainty}
 \label{sec:reconstruction}
 
-Successive WPP revisions re-estimate the same mortality history from different
-source data and methods. Fitting an identical model to several revisions
+Successive WPP revisions re-estimate the same mortality history with updated
+data and methods. Fitting an identical model to several revisions
 therefore isolates the component of uncertainty attributable to the choice of
 reconstruction. We decompose the variance of forecast $e_0$ by the law of total
 variance,
@@ -343,9 +397,10 @@ Interval inflation factor         & 1.06$\times$ & 1.02$\times$ \\
 \label{fig:recon}
 \end{figure}
 
-The hypothesis is not supported. Between-reconstruction variation is between a
-fifth and a third of within-model variation, and propagating it widens the
-interval by 6\% at most, against a gap of four to six times. The revisions agree
+The hypothesis is not supported. Between-reconstruction standard deviation
+is between about a fifth and just over a third of the within-model value, and
+propagating it widens the interval by 6\% at most, against a gap of four to
+eight times. The revisions agree
 closely about The Gambia's mortality history even though none of them observed
 it directly.
 
@@ -353,8 +408,7 @@ This null result requires one qualification. Revisions share source data,
 methodology and institutional practice, so they are not independent draws from
 the space of plausible reconstructions, and the measured between-revision spread
 should be read as a lower bound. That the revisions agree with each other is
-therefore weak evidence that they are individually accurate; as
-Section~\ref{sec:censusgap} shows, all of them sit 13\% above the 2024 census.
+therefore weak evidence that they are individually accurate.
 The narrower claim supported here is that whatever error the reconstructions
 share is not expressed as forecast-interval width, and so cannot be recovered by
 refitting across revisions.
@@ -418,13 +472,16 @@ reported alone.
 
 The UN projections are produced by the Bayesian hierarchical framework of
 \citet{raftery2012} and \citet{alkema2011}, implemented in \texttt{bayesPop}
-\citep{sevcikova2016}, in which the pace of mortality decline decelerates toward
-a ceiling estimated by borrowing strength across countries. A random walk with
-drift has no such ceiling.
+\citep{sevcikova2016}, with life expectancy modelled as in \citet{raftery2013}.
+There the expected gain changes with the level of life expectancy and settles at
+a long-run rate that is estimated for each country and is itself uncertain. The
+model does not impose an upper limit on life expectancy. Lee--Carter instead
+carries a single drift, with only its sampling error, through the whole
+forecast.
 
 This difference makes a testable prediction about shape. If the additional UN
-width comes from uncertainty about a long-run ceiling, that uncertainty is
-negligible one year out and substantial fifty years out, so the ratio of
+width comes from uncertainty about the long-run pace of improvement, that
+uncertainty matters little one year out and a great deal fifty years out, so the ratio of
 interval widths should grow with horizon. If the two methods instead differ by a
 fixed multiple at every horizon, the explanation lies elsewhere.
 
@@ -449,16 +506,16 @@ Ratio, UN to classical  & 3.42 & 3.33 & 3.86 & 4.15 \\
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\textwidth]{horizon_divergence.png}
-\caption{Interval width against horizon (left) and the ratio of the UN width to
-each model's width (right). A horizontal line in the right panel would indicate
-a constant-factor gap.}
+\caption{Interval width at four horizons (left) and the UN width divided by each
+model's width (right). Bars of equal height in the right panel would indicate a
+constant-factor gap.}
 \label{fig:horizon}
 \end{figure}
 
 The prediction is partly borne out. Averaged across the three models, the ratio
 rises 1.27-fold between short horizons ($h \le 15$) and long ones ($h \ge 40$).
-The ratio is already 4.1 at $h = 1$, however, where a long-run ceiling cannot
-yet be operative. On a multiplicative accounting, horizon growth explains about
+The ratio is already 4.1 at $h = 1$, however, where uncertainty
+about the long-run pace has had almost no time to act. On a multiplicative accounting, horizon growth explains about
 14\% of the total gap and a horizon-independent offset explains the remaining
 86\%.
 
@@ -466,10 +523,9 @@ Fitting $\log(\text{width}) = a + b\log h$ gives exponents of 0.34 for classical
 Lee--Carter, 0.36 for the Bayesian version, 0.29 for Li--Lee and 0.46 for the UN
 projection. All fall below the value of 0.5 implied by a pure random walk,
 because $e_0$ is a saturating transform of the death rates. The exponents are
-also close to one another, indicating that the methods accumulate uncertainty at
-broadly similar rates and differ mainly in level. A difference in level that is
-multiplicative and independent of horizon points to a scale parameter rather
-than to a mechanism operating at long range.
+also close to one another, which suggests that the methods accumulate uncertainty at
+broadly similar rates and differ mainly in level. A difference in level that is multiplicative and roughly constant across horizons points to a scale
+parameter rather than to a mechanism operating at long range.
 
 \subsection{The innovation variance}
 \label{sec:volatility}
@@ -477,8 +533,8 @@ than to a mechanism operating at long range.
 In Lee--Carter the width of the forecast interval is scaled by $\sigma$, the
 innovation standard deviation of $k_t$, which is estimated from the residuals of
 the fitted series. Reconstruction interpolates sparse survey and census
-observations through model life tables, which suppresses short-term variation.
-If that variation is what $\sigma$ is intended to capture, then $\sigma$
+observations through model life tables, which we expect to suppress short-term
+variation. If that variation is what $\sigma$ is intended to capture, then $\sigma$
 estimated from a reconstruction will be too small, and the resulting interval
 too narrow by a roughly constant factor at every horizon.
 
@@ -514,10 +570,11 @@ first singular component (right). The Gambia is marked.}
 
 The two groups separate clearly (Mann--Whitney test of registration exceeding no
 registration, $p < 0.0001$). The Gambia sits at $\sigma = 1.02$, a factor of
-2.90 below the registration median, which is of the same order as the 4.1-fold
-horizon-independent gap reported in Section~\ref{sec:horizon}.
+2.90 below the registration median, which is smaller than the 4.1-fold gap at one year reported in
+Section~\ref{sec:horizon}. Even on the larger estimate, $\sigma$ would not
+account for the whole gap.
 
-Three qualifications bound this result. The second is the most serious.
+Four qualifications apply to this result.
 
 First, countries are not randomly assigned to the two groups. Registration
 countries are richer and demographically older, and an older population can
@@ -528,26 +585,91 @@ confounded.
 Second, $k_t$ is identified only up to the normalisation $\sum_x b_x = 1$, so
 $\sigma$ is not strictly on a common scale across countries. The
 normalisation-invariant ratio $\sigma / |{\rm drift}|$ separates the groups in
-the same direction but by a factor of 1.57 rather than 2.90. The effect is
-therefore bounded between roughly 1.6 and 2.9, and we do not claim the point
-estimate.
+the same direction but by a factor of 1.57 rather than 2.90. The
+two figures are alternative summaries rather than limits on the true effect, and
+we do not claim either as a point estimate.
 
 Third, several countries in the no-registration group experienced substantial
 HIV/AIDS and conflict mortality that survives into the reconstruction. Uganda
 ($\sigma = 2.32$) and Sierra Leone ($\sigma = 1.99$) are the two highest values
-in their group. This inflates the no-registration median and makes the
-comparison conservative.
+in their group. Where such mortality raises $\sigma$, it makes the two groups look more alike.
+
+Fourth, the comparison concerns $\sigma$ and not interval widths. The
+next subsection takes that step.
 
 Variance explained by the first singular component barely separates the groups
 (median 0.977 without registration against 0.946 with). Smoothness measured in
 that way does not distinguish the two regimes; the magnitude of $\sigma$ does.
+
+\subsection{Interval widths in registered countries}
+\label{sec:widthtest}
+
+If a small $\sigma$ from reconstructed data explains the gap, the gap should be
+clearly smaller where deaths are registered. We compared classical Lee--Carter
+and UN interval widths in the same thirty countries. The model was fitted to
+1950--2019, widths were matched by horizon length, and the ratio of UN to
+Lee--Carter width was averaged geometrically over horizons of 1, 10, 25 and 50
+years. The measure and the rules for reading it were written down before the
+widths were computed, though after $\sigma$ and the Gambian widths were known.
+
+\begin{table}[H]
+\centering
+\caption{Median 95\% interval widths for $e_0$ (years, averaged over four
+horizons) and 29-year backtest coverage, thirty countries.}
+\label{tab:widthtest}
+\begin{tabular}{lccc}
+\toprule
+ & Registration & No registration & The Gambia \\
+\midrule
+UN width                              & 5.56 & 9.22 & 9.39 \\
+Lee--Carter width                     & 2.81 & 2.43 & 2.37 \\
+Ratio, UN to Lee--Carter              & 1.92 & 3.85 & 3.96 \\
+Backtest coverage, 1991--2019 (mean)  & 73\% & 51\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth]{width_test.png}
+\caption{UN against Lee--Carter 95\% interval width, averaged over horizons of
+1, 10, 25 and 50 years. Points above the dashed line have wider UN intervals.}
+\label{fig:widthtest}
+\end{figure}
+
+The gap is smaller with registration, as predicted. The median ratio is 1.92
+against 3.85, a contrast of 2.00 (95\% bootstrap interval 1.62 to 2.28;
+one-sided Mann--Whitney $p < 0.0001$). The source of the contrast is mostly not
+$\sigma$. Split on the log scale, 79\% of it comes from the UN intervals, which
+are wider in the countries without registration, and 21\% from Lee--Carter
+intervals being narrower there. In logs the two parts are 0.51 (0.47 to 0.54) and
+0.13 ($-0.07$ to 0.34), so the second cannot be distinguished from zero. These
+two intervals were added after the first run. By the rules set in advance, the
+explanation is partly supported.
+
+A threefold difference in $\sigma$ thus becomes a small difference in the width
+of the $e_0$ interval. The two groups differ in how far a given change in $k_t$
+moves life expectancy: the median Lee--Carter width per unit of $\sigma$ is
+2.5 years without registration and 1.0 with it. The UN model, for its part, lets
+its random term vary with the level of life expectancy \citep{raftery2013}, and
+median life expectancy in 2019 was 61 years in one group and 83 in the other.
+
+Two further points stand out. The UN interval is wider than the Lee--Carter
+interval in all thirty countries, including every country with registration. And
+in the 29-year backtest the 95\% Lee--Carter intervals covered 73\% of years on
+average with registration and 51\% without. Coverage varies widely between
+countries, and years within a country are not independent. In the second group the
+target is itself a reconstruction. The Gambia was covered in every year. Even so,
+the shortfall in registered countries suggests that Lee--Carter intervals can be
+too narrow at horizons of a few decades whatever the source of the data.
 
 \subsection{Engine validation}
 \label{sec:engine}
 Supplied with the UN inputs, the cohort-component engine reproduces the UN
 published medium projection to within 0.3\% to 0.9\% across 2030--2074
 (Table~\ref{tab:engine}). Reproducing the benchmark from the benchmark's own
-inputs establishes that the engine can be trusted to carry alternative inputs.
+inputs shows that the engine's arithmetic is sound. It does not validate
+the census-based inputs.
 
 \begin{table}[H]
 \centering
@@ -587,7 +709,7 @@ Year & Median & 95\% interval & UN medium \\
 
 \subsection{Age structure}
 The total dependency ratio falls from 77 per 100 working-age adults in 2023 to
-approximately 49 by 2074. Its composition changes substantially over the same
+approximately 50 by 2074. Its composition changes substantially over the same
 period: child dependency falls from 71.7 to 31.8, while old-age dependency more
 than triples, from 5.4 to 17.8.
 
@@ -595,25 +717,28 @@ than triples, from 5.4 to 17.8.
 \label{sec:discussion}
 
 Of the three explanations tested for the narrowness of the forecast intervals,
-two are rejected and the third is supported but small. The intervals are not
+two are not supported and the third is supported but small. The intervals are not
 narrow because different reconstructions of The Gambia's mortality history
 disagree in ways that go unpropagated, since they agree closely on both trend
 and level. They are not narrow because an unstable drift is held constant, since
-the drift moves no more than its own standard error. The absence of a long-run
-asymptote in the random walk does contribute, but accounts for roughly a seventh
-of the gap.
+the drift moves no more than its own standard error. Differences that build up
+with horizon, such as uncertainty about the long-run pace of improvement, do
+contribute, but account for roughly a seventh of the gap.
 
-The evidence instead points to the innovation variance. The residual gap is
-multiplicative and present at a one-year horizon, which is the behaviour of a
+That left the innovation variance. The residual gap is multiplicative and present at a one-year horizon, which is the behaviour of a
 scale parameter, and $\sigma$ is the parameter that scales the interval.
 Countries whose mortality series are reconstructed have systematically smaller
-$\sigma$ than countries whose series are close to observed, by a factor between
-roughly 1.6 and 2.9 depending on normalisation.
+$\sigma$ than countries whose series are close to observed, by a factor of 1.57 or 2.90
+depending on normalisation. The direct test shows that this difference mostly does not
+carry through to the intervals. Lee--Carter intervals for life expectancy are
+about as wide in the two groups. What differs is the UN interval, which is wider
+where life expectancy is low. The Gambia's large gap is therefore mainly a feature
+of how the UN method sets its uncertainty, on top of a gap that exists
+everywhere.
 
 This interpretation should be held with appropriate caution. The country
 comparison is observational, and data regime is confounded with income and age
-structure. What the comparison establishes is an association of the right sign
-and approximately the right magnitude to account for the residual gap; it does
+structure. What the comparison establishes is an association; it does
 not establish that reconstruction causes the reduction in $\sigma$. A matched
 design, comparing countries at similar levels of life expectancy and age
 structure that differ only in registration completeness, would be required to
@@ -622,24 +747,24 @@ Farafenni and Basse surveillance series, would provide a stronger test still,
 since it would allow $\sigma$ to be estimated for the same population under two
 data regimes.
 
-Subject to that caution, two implications follow. The first concerns practice.
-Where a mortality series is reconstructed rather than registered, estimating
-$\sigma$ from that series will understate forecast uncertainty, and an
-externally informed value should be considered instead. Model life table systems
-already borrow an age pattern from comparable populations, and borrowing a
-volatility parameter on the same logic would be a modest extension. Our
-estimates suggest a correction factor between roughly 1.6 and 2.9 for The
-Gambia, and we would not narrow that range without the matched design described
-above.
+It is also not settled which intervals are right for The Gambia. Its own
+backtests show no under-coverage over 13 or 29 years. Across the thirty countries
+the 29-year backtest does show under-coverage, including where deaths are
+registered, while the published evaluation of \citet{leemiller2001} found
+intervals that were too broad at that range. The UN intervals were not
+backtested here and could be wider than necessary. Directly observed mortality
+would help to decide.
 
-The second implication is more general. Any forecasting model whose interval is
-scaled by a residual variance estimated from the fitted series will understate
-uncertainty when that series is model output rather than observation. Much
-applied forecasting in low- and middle-income settings relies on interpolated or
-model-based series because no alternative exists. The concern in such cases is
-not necessarily bias in level, which the reconstructions examined here do not
-display relative to one another, but suppressed short-term variation, which
-propagates directly into interval width.
+Subject to these cautions, two implications follow. The first concerns practice.
+A Lee--Carter interval should be reported with a backtest at a horizon
+comparable to the forecast, whether or not the input series is registered, and
+alongside the UN interval where one exists. Borrowing $\sigma$ from registered
+countries is not a safe correction, because the same $\sigma$ implies a different
+spread of life expectancy in a population with higher mortality.
+
+The second is methodological. A difference in a model parameter, however clear,
+need not carry through to the quantity of interest. Here a threefold difference in
+$\sigma$ nearly disappeared once expressed as an interval for life expectancy.
 
 For The Gambia specifically, the projection has two consequences for planning.
 The population will continue to grow substantially, but plans calibrated to UN
@@ -650,6 +775,11 @@ pension and geriatric care capacity that is currently minimal.
 
 \section{Limitations}
 \label{sec:limitations}
+
+The width test in Section~\ref{sec:widthtest} uses the classical model only. Its
+groups differ in life expectancy, income and age structure, so it cannot separate
+the effect of registration from those. The UN intervals were compared but not
+backtested. The literature search behind Section~\ref{sec:related} was not systematic.
 
 The mortality inputs are partly reconstructions and the central estimates
 inherit their assumptions. Comparison against the Farafenni and Basse
@@ -665,30 +795,29 @@ that section and in the discussion.
 \section{Conclusion}
 \label{sec:conclusion}
 
-Mortality forecasts for countries without death registration report prediction
-intervals several times narrower than those of the United Nations for the same
-quantity. Three candidate explanations were examined here. Disagreement between
+Three Lee--Carter variants fitted to The Gambia's reconstructed mortality series
+give prediction intervals four to eight times narrower than those of the United
+Nations for the same quantity. Three candidate explanations were examined here. Disagreement between
 successive reconstructions of the same history is small relative to model
 uncertainty, and propagating it widens the interval by at most 6\%. Drift
-estimated on rolling windows is stable to within its own standard error. The
-absence of a long-run asymptote in random-walk extrapolation accounts for
-roughly 14\% of the gap. The residual is multiplicative and independent of
-horizon, which locates it in the innovation standard deviation rather than in
-any of the three.
+estimated on rolling windows is stable to within its own standard error. Differences
+that build up with horizon account for roughly 14\% of the gap. The rest is
+close to a constant multiple, which suggested the innovation standard deviation.
 
 Across thirty countries that parameter is roughly three times larger where
 civil registration is complete than where it is not, and The Gambia sits at the
-low end. The evidence is consistent with reconstruction suppressing the
-short-term variation from which the parameter is estimated, so that a series
-smoothed during its construction yields a model confident in proportion to the
-smoothing. A normalisation-invariant comparison gives a smaller separation, and
-the two country groups differ in income and age structure as well as in
-registration completeness, so the mechanism is bounded rather than established.
-Separating it would need a matched design.
+low end. That
+difference mostly does not reach the intervals. The gap between UN and
+Lee--Carter widths is twice as large without registration, but 79\% of the
+contrast comes from wider UN intervals, and the remaining part cannot be
+distinguished from zero. The UN intervals are wider in every country examined. The
+two groups also differ in life expectancy, income and age structure, so none of
+this can be attributed to registration alone.
 
-The practical consequence is that an interval reported for a country without
-death registration should not be read at face value, and the narrower it is,
-the less it should be trusted. For The Gambia specifically, re-basing a
+The practical consequence is that Lee--Carter intervals need a backtest at a
+relevant horizon before they are relied on, for registered and reconstructed
+series alike. Whether the narrow intervals or the wide ones
+are better calibrated for The Gambia remains open. For The Gambia specifically, re-basing a
 validated cohort-component projection on the 2024 census lowers the projected
 2074 population from 5.35 to 4.66 million, with a 95\% interval of 4.35 to 4.98
 million.
@@ -696,9 +825,7 @@ million.
 \section{Reproducibility}
 \label{sec:repro}
 All code, pinned data extracts and figures are available at
-\url{https://github.com/Balisa50/gambia-population-projection}, which is
-private during review and will be made public on publication; access is
-available to editors and reviewers on request. Data retrieval is
+\url{https://github.com/Balisa50/gambia-population-projection}. Data retrieval is
 pinned to a specific upstream commit, so re-running the pipeline reproduces
 identical inputs. Each numerical result in this paper is produced by a named
 script in that repository.

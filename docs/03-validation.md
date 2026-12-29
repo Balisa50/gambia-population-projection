@@ -33,8 +33,8 @@ rebuild the benchmark can be trusted to carry my own census-based inputs.
 
 ## 4. Cross-model agreement
 The three mortality methods (classical, Bayesian, and Li-Lee coherent) agree on
-life expectancy in 2074 to within about 0.8 years (74.8 to 75.6). Independent
-methods landing in the same place is a good sign.
+life expectancy in 2074 to within about 0.8 years (74.8 to 75.6). They are variants
+of one model fitted to the same Gambian series, so this is only weak evidence.
 
 ## Remaining checks (data-dependent)
 - **HDSS empirical check.** Digitise the published Farafenni and Basse life-table

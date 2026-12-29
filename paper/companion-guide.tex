@@ -17,7 +17,8 @@
 \newcommand{\term}[1]{\medskip\noindent\textbf{#1}\quad}
 
 \title{Companion Guide to\\
-       \emph{Reconstructed Mortality Series Understate Forecast Uncertainty}}
+       \emph{Why Are Mortality Forecast Intervals Narrow When the Input Series Is
+       Reconstructed?}}
 \author{Written for Abdoulie Balisa}
 \date{\today}
 
@@ -355,7 +356,7 @@ grows is the diagnostic used in Section 4.5 of the paper.
 
 \term{Dependency ratio}
 The number of children plus elderly people per 100 working-age adults. It
-matters because dependants consume without earning. Ours falls from 77 to 49,
+matters because dependants consume without earning. Ours falls from 77 to about 50,
 which is the "demographic dividend".
 
 % ==================================================================
@@ -369,15 +370,15 @@ elimination.
 
 Four methods forecast Gambian $e_0$ in 2074. They agree on the answer, roughly
 73 to 76 years. They disagree wildly on the uncertainty: three say the range is
-three to five years wide, the UN says twenty.
+about two to five years wide, the UN says twenty.
 
-The agreement on the central estimate is genuinely reassuring, because the three
-models treat trend differently and still land in the same place.
+The agreement on the central estimate is only mildly reassuring, because the
+three are variants of the same model fitted to the same Gambian series.
 
-The agreement on the width is \emph{not} reassuring, and this is the key insight
+The agreement on the width tells us even less, and this is the key insight
 that starts the paper. All three of our models are fitted to the same input
 series. If something about that input makes intervals narrow, all three would
-inherit it and agree with each other while all being wrong together.
+inherit it and agree with each other. That does not prove they are wrong.
 
 \subsection{Attempt 1: is the input data uncertain in a way nobody counts?}
 
@@ -393,15 +394,13 @@ If reconstruction error matters, the three should disagree substantially.
 \textbf{The result.} They barely disagree. Between-reconstruction standard
 deviation is 0.30 to 0.58 years, against a within-model standard deviation of
 1.54 to 1.62. Adding it in widens the interval by 6\% at most, when we needed to
-explain a factor of four to six.
+explain a factor of four to eight.
 
 \textbf{Verdict: wrong.}
 
 \textbf{What you must add when you present this.} The revisions are not
 independent. They share source data, methods and the same institution. So them
-agreeing with each other is weak evidence that any of them is right. In fact all
-three sit 13\% above the actual census count. They agree with each other and are
-all wrong together, which is precisely the pattern that this test cannot detect.
+agreeing with each other is weak evidence that any of them is right. An error they all share is precisely what this test cannot detect.
 The honest claim is narrower than the original hypothesis: whatever error the
 reconstructions share does not show up as interval width, so refitting across
 revisions cannot recover it.
@@ -427,20 +426,21 @@ constant drift plus sampling error.
 This is a good example of why you check. The raw numbers looked convincing.
 Comparing them against their own standard errors showed there was nothing there.
 
-\subsection{Attempt 3: does the UN allow for a ceiling that we do not?}
+\subsection{Attempt 3: does the UN carry uncertainty about the long-run pace?}
 
-\textbf{The idea.} The UN method assumes mortality improvement slows as it
-approaches a limit, and it is uncertain about where that limit is. A random walk
-has no limit. So the UN carries an extra source of uncertainty that we do not.
+\textbf{The idea.} In the UN method the yearly gain changes with the level of life
+expectancy and settles at a long-run rate, which is itself uncertain. There is no
+upper limit on life expectancy. Lee--Carter carries one drift throughout. So the
+UN carries an extra source of uncertainty that we do not.
 
 \textbf{The test.} This makes a prediction about \emph{shape}. Uncertainty about
-a far-off ceiling should not matter one year from now, but should matter a great
+the long-run pace should hardly matter one year from now, but should matter a great
 deal fifty years out. So the ratio between the UN's interval and ours should
 start small and grow.
 
 \textbf{The result.} The ratio does grow, by a factor of 1.27 from short horizons
-to long ones. But it is already 4.1 at one year out, where no ceiling can
-possibly be operating yet. So growth explains about 14\% of the gap, and a
+to long ones. But it is already 4.1 at one year out, where the
+long-run pace has had almost no time to act. So growth explains about 14\% of the gap, and a
 constant offset explains the other 86\%.
 
 \textbf{Verdict: real, but small.}
@@ -451,7 +451,7 @@ This is the reasoning step that finds the answer, and it is worth being able to
 reproduce.
 
 If the gap were caused by a \emph{mechanism} that operates over long horizons,
-such as a ceiling, the gap would grow with horizon. It does not grow much. The
+such as an uncertain long-run pace, the gap would grow with horizon. It does not grow much. The
 gap is a roughly constant multiple at every horizon, including at one year.
 
 A constant multiplier is what a \emph{scale parameter} does. Something is
@@ -478,15 +478,29 @@ $\sigma$ should be systematically smaller in the second group.
 a factor of 2.90, with almost no overlap between the groups
 ($p < 0.0001$). The Gambia sits at 1.02, at the bottom.
 
-\textbf{Verdict: this is the explanation.}
+\textbf{Verdict: $\sigma$ really does differ, but see the direct test next.}
+
+\subsection{The direct test: does small $\sigma$ explain the gap?}
+
+\textbf{The test.} If it does, the gap between our intervals and the UN's should
+be much smaller in countries that register deaths.
+
+\textbf{The result.} The gap is smaller there: the UN interval is 1.92 times ours,
+against 3.85 without registration. But 79\% of that difference comes from the
+UN's intervals being wider in low life expectancy countries. Our own intervals
+are about equally wide in both groups, because a given change in $k_t$ moves life
+expectancy further when mortality is high. In a 29-year backtest our 95\%
+intervals covered only 73\% of years on average even with registration.
+
+\textbf{Verdict: mostly no.} The $\sigma$ explanation is only partly supported.
 
 \subsection{Why the first test failed even though the intuition was right}
 
 You should be able to say this clearly, because it is the most intellectually
 interesting part of the paper.
 
-The original intuition was that reconstruction is responsible. That turned out
-to be correct. But the first test compared reconstructions \emph{against each
+The original intuition was that reconstruction is responsible. The
+$\sigma$ comparison is consistent with that. But the first test compared reconstructions \emph{against each
 other}, and a comparison like that can only detect the ways in which they
 differ. Smoothing is something all of them do, in much the same way. A bias
 shared by every member of the comparison set is invisible from inside that
@@ -533,16 +547,16 @@ diagnostic only and the drift panel is the one that carries the result.
 \subsection{Figure 3, horizon divergence}
 
 Left panel: how wide each method's interval is, plotted against how far ahead it
-is forecasting. Right panel: the UN's width divided by each model's width, again
-against horizon.
+is forecasting: 1, 10, 25 and 50 years. Right panel: the UN's width divided by
+each model's width at the same four points.
 
-\textbf{What to look for:} in the right panel, a perfectly horizontal line would
-mean the gap is a constant multiple at every horizon. The lines tilt upward
+\textbf{What to look for:} in the right panel, bars of exactly equal height would
+mean the gap is a constant multiple at every horizon. The bars grow
 slightly, so there is some growth, but they start high. The starting height is
 the bigger part of the story.
 
 \textbf{What to say:} "If the UN's extra width came from long-run uncertainty,
-these lines would start near one and rise. They start above four and rise only a
+these bars would start near one and rise. They start above four and rise only a
 little, so most of the gap is present immediately and is not about the long
 run."
 
@@ -581,8 +595,8 @@ out-of-sample prediction, we were wrong by about eight months on average.
 \term{13 of 13} The true value fell inside our 95\% interval in every held-out
 year. Note this is arguably \emph{too} good. With 95\% intervals you would
 expect to miss occasionally, and never missing is itself mild evidence the
-intervals are too wide over short horizons, even though the paper argues they
-are too narrow over long ones. If someone raises this, agree; it is a fair point
+intervals are too wide over short horizons, and the paper does not
+show that they are too narrow over long ones. If someone raises this, agree; it is a fair point
 and the honest answer is that thirteen years is too short to tell.
 
 \term{1.62 vs 0.58} Within-model versus between-reconstruction standard
@@ -590,14 +604,14 @@ deviation. The second is about a third of the first, so reconstruction choice is
 a minor contributor.
 
 \term{1.06$\times$} How much wider the interval gets if you propagate
-reconstruction uncertainty. Six percent, against a gap of 400 to 600\%.
+reconstruction uncertainty. Six percent, against a gap of four to eight times.
 
 \term{0.9$\times$} Drift variation across windows divided by the standard error
 within a window. Below 1 means the variation is smaller than the noise.
 
 \term{4.1 at $h=1$} The UN interval is already 4.1 times wider one year out.
-This single number kills the ceiling explanation, because no long-run mechanism
-can act at one year.
+This is why the long-run explanation can only be a small part, because a
+long-run mechanism has almost no time to act in one year.
 
 \term{1.27-fold} Growth in the ratio from short to long horizons. Real, but
 small compared with the 4.1 baseline.
@@ -652,8 +666,7 @@ settle it.
 \subsection*{Your two groups differ in more than data quality.}
 Agreed, and the paper says so before the reader gets there. Registration
 countries are richer and older, and older populations can express mortality
-shocks that young ones cannot. That is why the result is stated as a bound
-rather than a point estimate, and why a matched design is listed as the next
+shocks that young ones cannot. That is why the result is stated as an association, and why a matched design is listed as the next
 step.
 
 \subsection*{Why does the normalisation matter?}
@@ -664,7 +677,7 @@ convention. It gives a smaller ratio, 1.57, which is why we report the range.
 
 \subsection*{What would change your mind?}
 If $\sigma$ estimated from Farafenni and Basse, which are directly observed,
-came out as low as the reconstructed value, the argument would fail. Being able
+came out as low as the reconstructed value, the smoothing argument would fail. The direct test has already limited how much that argument can explain. Being able
 to answer this question is worth more than any individual result.
 
 \subsection*{Why does the census gap matter if the paper is about intervals?}
@@ -674,9 +687,7 @@ reconstructions can be substantially wrong in level while agreeing with each
 other, which is the point that makes the first null result interpretable.
 
 \subsection*{You reported two failed hypotheses. Why keep them in?}
-Because they are what makes the third conclusion credible. Anyone can propose
-that $\sigma$ is the answer. Showing that the two more obvious explanations were
-tested and eliminated is what turns a proposal into a finding. It also stops a
+Because they show what was ruled out and how. The $\sigma$ explanation was then tested directly and mostly did not hold either, and the paper says so. It also stops a
 reviewer from asking whether we checked.
 
 % ==================================================================
@@ -691,8 +702,7 @@ confidence; being caught by it does not.
   \item \textbf{No directly observed Gambian mortality.} Everything rests on
         reconstructions plus a cross-country comparison. Farafenni and Basse
         would fix this and we have not accessed them yet.
-  \item \textbf{The effect is a range, not a number.} Between 1.6 and 2.9,
-        depending on normalisation.
+  \item \textbf{The $\sigma$ difference mostly does not reach the intervals.} Most of the contrast between countries comes from the UN side.
   \item \textbf{Thirty countries is a small sample}, chosen by us, and the
         choice could be questioned.
   \item \textbf{The backtest never missed}, which over thirteen years is
@@ -707,16 +717,15 @@ confidence; being caught by it does not.
 \begin{enumerate}[leftmargin=1.6em]
   \item Death registration in The Gambia is incomplete, so all its mortality data is
         modelled rather than observed.
-  \item Forecast intervals from standard models are three to five years wide;
+  \item Forecast intervals from standard models are about two to five years wide;
         the UN says twenty. That gap is the puzzle.
   \item We eliminated reconstruction disagreement and unstable drift, and found
-        the ceiling explanation accounts for only about a seventh.
-  \item The rest is $\sigma$, the year-to-year volatility, which smoothing
-        removes. Countries with registration have $\sigma$ around 2.95; those
+        that uncertainty about the long-run pace accounts for only about a seventh.
+  \item The next suspect was $\sigma$, the year-to-year volatility. Countries with registration have $\sigma$ around 2.95; those
         without, around 1.02. The Gambia is 1.02.
-  \item Therefore published uncertainty for countries without death registration
-        is too narrow, and the fix is to borrow $\sigma$ from populations where
-        it can actually be measured.
+  \item The direct test shows that this mostly does not reach the intervals. Most of
+        the contrast comes from the UN side, and we have not shown which width is
+        right for The Gambia.
 \end{enumerate}
 
 \end{document}

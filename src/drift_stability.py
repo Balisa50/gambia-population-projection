@@ -134,7 +134,7 @@ def _figure(df: pd.DataFrame) -> None:
     axs[1].set_xlabel("window end year")
     axs[1].set_ylabel("$e_0$ (years)")
 
-    f.suptitle("The drift is not a constant: identical model, different window")
+    f.suptitle("Drift by fitting window: movement is within sampling error")
     f.tight_layout()
     f.savefig(FIG / "drift_stability.png", dpi=130)
     plt.close(f)

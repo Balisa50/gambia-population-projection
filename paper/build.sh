@@ -35,7 +35,7 @@ case "${1:-build}" in
     # invisible on a white page, so the manuscript embeds a print variant.
     cd "$ROOT"
     for s in reconstruction_uncertainty drift_stability horizon_divergence \
-             volatility_comparison; do
+             volatility_comparison width_test; do
       echo "figure: $s"
       FIGSTYLE=print FIGDIR="$ROOT/figures/print" "$PY" "src/$s.py" >/dev/null
     done ;;

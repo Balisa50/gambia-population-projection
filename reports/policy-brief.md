@@ -25,7 +25,7 @@ million here). National plans should be re-based on the census.
 
 **2. The Gambia is entering its demographic dividend.**
 The dependency ratio is the number of children and elderly for every 100
-working-age adults. It is set to fall from about 77 today to about 49 by the
+working-age adults. It is set to fall from about 77 today to about 50 by the
 2070s. This is the same window that powered the rise of East Asia, when a large
 and growing working-age population can lift a country quickly. It is an
 opportunity, not a guarantee. It only pays off if those workers find real jobs and

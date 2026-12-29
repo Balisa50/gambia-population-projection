@@ -26,7 +26,7 @@ three of my mortality models give much tighter forecast ranges than the UN's
 hierarchical method, which suggests the UN's width is dominated by structural model
 uncertainty that simple extrapolation does not capture. The projection shows the
 country entering its demographic-dividend window, with the total dependency ratio
-falling from 77 to about 49, even as old-age dependency triples.
+falling from 77 to about 50, even as old-age dependency triples.
 
 ---
 
@@ -123,9 +123,9 @@ Forecast life expectancy in 2074, by method:
 | UN WPP (hierarchical Bayesian) | 73.2 | 63.5 to 83.4 |
 
 All three of my models agree closely on the middle value, around 75, but produce
-ranges three to five years wide. The UN's range is about 20 years wide. That
+ranges about two to five years wide. The UN's range is about 20 years wide. That
 difference is a real finding: the UN's width reflects uncertainty about the
-long-run pace and ceiling of mortality decline that single-method extrapolation,
+long-run pace of mortality decline that single-method extrapolation,
 even a Bayesian one, does not represent.
 
 ### 4.3 Population projection
@@ -143,7 +143,7 @@ the UN.
 
 ### 4.4 Age structure and the dividend
 The total dependency ratio falls from 77 per 100 working-age adults in 2023 to
-about 49 by 2074. Its make-up changes sharply: child dependency drops from 71.7 to
+about 50 by 2074. Its make-up changes sharply: child dependency drops from 71.7 to
 about 31.8, while old-age dependency triples, from 5.4 to about 17.8.
 
 ## 5. Discussion
@@ -156,7 +156,7 @@ dependency that can deliver a real dividend if the growing working-age populatio
 finds productive work. At the same time, old-age dependency tripling points to a
 need for pension and health capacity that barely exists today.
 
-On the methods, the fact that three independent models land on a narrow range for
+On the methods, the fact that three related models land on a narrow range for
 life expectancy, well inside the UN's, suggests that conventional mortality
 forecasting may understate long-run uncertainty for data-sparse countries, and
 that the UN's wider ranges are doing useful work.

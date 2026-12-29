@@ -147,34 +147,33 @@ def ratio_table(df: pd.DataFrame, horizons=(10, 25, 50, 77)) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _figure(df: pd.DataFrame) -> None:
+def _figure(df: pd.DataFrame, horizons=(1, 10, 25, 50)) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    f, axs = plt.subplots(1, 2, figsize=(12.5, 4.6))
-
-    for i, (m, g) in enumerate(df.groupby("method")):
-        style = "-" if m.startswith("UN") else "--"
-        lw = 2.4 if m.startswith("UN") else 1.6
-        axs[0].plot(g["horizon"], g["width"], style, lw=lw, label=m, color=f"C{i}")
-    axs[0].set_xlabel(f"forecast horizon (years after {JUMPOFF})")
-    axs[0].set_ylabel("95% interval width for $e_0$ (years)")
-    axs[0].set_title("Interval width by horizon")
-    axs[0].legend(fontsize=8)
-
-    wide = df.pivot_table(index="horizon", columns="method", values="width")
+    wide = df.pivot_table(index="horizon", columns="method", values="width").loc[list(horizons)]
     un = "UN WPP 2024"
-    for i, m in enumerate([c for c in wide.columns if c != un]):
-        r = (wide[un] / wide[m]).dropna()
-        axs[1].plot(r.index, r.values, lw=1.8, label=f"UN / {m}", color=f"C{i}")
-    axs[1].axhline(1.0, color=figstyle.FG, lw=0.8, alpha=0.5)
-    axs[1].set_xlabel(f"forecast horizon (years after {JUMPOFF})")
-    axs[1].set_ylabel("ratio of interval widths")
-    axs[1].set_title("A flat line means a constant-factor gap")
-    axs[1].legend(fontsize=8)
+    models = [c for c in wide.columns if c != un]
+    x = np.arange(len(horizons))
 
-    f.suptitle("Does the UN interval pull away with horizon, or stay a fixed multiple?")
+    f, axs = plt.subplots(1, 2, figsize=(12.5, 4.6))
+    for i, m in enumerate([un] + models):
+        axs[0].bar(x + (i - 1.5) * 0.2, wide[m], 0.18, label=m, color=f"C{i}")
+    for i, m in enumerate(models):
+        bars = axs[1].bar(x + (i - 1) * 0.26, wide[un] / wide[m], 0.24, label=f"UN / {m}", color=f"C{i + 1}")
+        axs[1].bar_label(bars, fmt="%.1f", fontsize=8, padding=2)
+    axs[0].set_ylabel("95% interval width for $e_0$ (years)")
+    axs[0].set_title("Interval width")
+    axs[1].set_ylabel("ratio of interval widths")
+    axs[1].set_title("UN width divided by each model's width")
+    axs[1].set_ylim(0, 11)
+    for ax in axs:
+        ax.set_xticks(x, horizons)
+        ax.set_xlabel(f"years after {JUMPOFF}")
+        ax.grid(axis="x", visible=False)
+        ax.set_axisbelow(True)
+        ax.legend(fontsize=8, loc="upper left")
     f.tight_layout()
     f.savefig(FIG / "horizon_divergence.png", dpi=130)
     plt.close(f)

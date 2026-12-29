@@ -39,21 +39,23 @@ is limited, and how much does the answer depend on the method chosen?
    reflects long-run structural uncertainty that simple trend models tend to
    miss, so the narrower ranges here should not be read as greater precision.
 4. **The country is entering its demographic dividend.** The total dependency
-   ratio falls from 77 to about 49, even as old-age dependency roughly triples
+   ratio falls from 77 to about 50, even as old-age dependency roughly triples
    (5.4 to 17.8 per 100 working-age adults).
 5. **Why the ranges are narrow, after two explanations were ruled out.** It is
    not that different reconstructions disagree (they agree closely, on both
    trend and level). It is not an unstable drift held constant (it moves less
-   than its own standard error). It is only slightly the missing long-run
-   ceiling in a random walk (about a seventh of the gap). It is that **sigma,
-   the innovation volatility that scales the whole interval, is estimated from a
-   series whose shocks have been smoothed away.** Across 30 countries, those
+   than its own standard error). It is only slightly uncertainty about the
+   long-run pace of improvement (about a seventh of the gap). The next suspect was
+   **sigma, the innovation volatility that scales the whole interval.** Across 30 countries, those
    with complete death registration have median sigma 2.95; those with
    incomplete registration, 1.02. The Gambia is at 1.02. The two groups also
-   differ in income and age structure, so this is an association, not a proof.
+   differ in income and age structure, so this is an association, not a proof. A direct test then
+   showed that this difference mostly does not reach the intervals: the UN-to-
+   Lee-Carter gap is twice as large without registration, but 79% of that comes
+   from the UN's intervals being wider there. In a 29-year backtest, Lee-Carter
+   95% ranges covered 73% of years even in countries with registration.
 6. **Agreement between reconstructions is not evidence that they are right.**
-   The revisions agree closely with each other while sitting 13% above the
-   census, and a property they share, smoothness, cannot be seen by comparing
+   The revisions agree closely with each other, but a property they share, smoothness, cannot be seen by comparing
    them only with each other. That is why the first experiment found no effect.
 
 ## The data
@@ -96,8 +98,9 @@ python src/validation.py             # validation summary
 python src/fetch_revisions.py            # earlier WPP revisions (2022, 2019)
 python src/reconstruction_uncertainty.py # does the reconstruction explain it? (no)
 python src/drift_stability.py            # does an unstable drift explain it? (no)
-python src/horizon_divergence.py         # does the missing ceiling? (14% of it)
-python src/volatility_comparison.py      # sigma, across 30 countries (yes)
+python src/horizon_divergence.py         # does long-run pace uncertainty? (14% of it)
+python src/volatility_comparison.py      # sigma, across 30 countries
+python src/width_test.py                 # does sigma explain the gap? (mostly not)
 ```
 
 Figures land in `figures/`, processed tables in `data/processed/`.
