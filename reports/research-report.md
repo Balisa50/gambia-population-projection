@@ -1,6 +1,6 @@
 # Probabilistic Mortality and Population Projections for The Gambia to 2074
 
-### A Bayesian Lee-Carter approach anchored on the 2024 census
+### A Lee-Carter projection from the 2024 census
 
 **Abdoulie Balisa. BSc Statistics, KNUST. An independent research project.**
 *Reproducible from the public pipeline in this repository.*
