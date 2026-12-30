@@ -20,8 +20,9 @@ a classical Lee-Carter fit by singular value decomposition, a Bayesian Poisson
 Lee-Carter sampled with MCMC, and the Li-Lee coherent extension. The forecasts run
 through a cohort-component projection that reproduces the UN's own output to within
 1%. Two results stand out. First, the UN's figures for The Gambia sit about 13%
-above the 2024 census, so re-basing on the census lowers the 2074 population from
-the UN's 5.35 million to 4.66 million (range 4.35 to 4.98 million). Second, all
+above the 2024 census, so re-basing on the census lowers the central 2074 population from
+the UN's 5.35 million to 4.66 million (95% range 3.10 to 7.38 million, which includes the
+UN's figure). Second, all
 three of my mortality models give much tighter forecast ranges than the UN's
 hierarchical method. Differences that build up over the forecast explain only about
 14% of that gap, and which width is right for The Gambia is still open. The projection shows the
@@ -97,7 +98,9 @@ life tables, fertility from the total fertility rate times the age pattern of
 childbearing, plus the sex ratio at birth and net migration. The engine is first
 checked by reproducing the UN's projection from the UN's inputs, then run on the
 census base with my own mortality uncertainty and the UN's fertility uncertainty,
-over 1,000 simulations, to give credible ranges.
+over 1,000 simulations, to give credible ranges. Each simulated future keeps a high or low
+birth rate throughout, which comes closest to the UN's own published range
+(`src/interval_check.py`).
 
 ## 4. Results
 
@@ -134,23 +137,24 @@ Fed the UN's own inputs, the engine reproduces the UN's projection to within 0.3
 0.9% out to 2074, which validates it. Re-based on the 2024 census and driven by my
 mortality uncertainty:
 
-| Year | Population (median) | 95% range | UN medium |
+| Year | Population (central) | 95% range | UN medium |
 |---|---|---|---|
-| 2050 | 3.74M | 3.59 to 3.90M | 4.33M |
-| 2074 | 4.66M | 4.35 to 4.98M | 5.35M |
+| 2050 | 3.74M | 3.07 to 4.61M | 4.33M |
+| 2074 | 4.66M | 3.10 to 7.38M | 5.35M |
 
-Re-basing on the census lowers the 2074 figure by about 0.7 million compared with
-the UN.
+Re-basing on the census lowers the central 2074 figure by about 0.7 million compared with
+the UN. The UN's figure is inside the range: 28% of the simulated futures reach it or pass
+it. Almost all of the width comes from fertility.
 
 ### 4.4 Age structure and the dividend
 The total dependency ratio falls from 77 per 100 working-age adults in 2023 to
 about 50 by 2074. Its make-up changes sharply: child dependency drops from 71.7 to
-about 31.8, while old-age dependency triples, from 5.4 to about 17.8.
+about 31.9, while old-age dependency triples, from 5.4 to about 17.8.
 
 ## 5. Discussion
 
 The policy message has two parts. The population will keep growing strongly and
-will likely reach about 4.7 million by 2074, but the range (4.35 to 4.98 million)
+will likely reach about 4.7 million by 2074, but the range (3.10 to 7.38 million)
 and the 0.7 million downward revision the census implies both matter for any plan
 calibrated to UN figures. And the country is entering a window of falling
 dependency that can deliver a real dividend if the growing working-age population
@@ -170,15 +174,16 @@ Basse surveillance life tables and against the Global Burden of Disease estimate
 The census base uses the broad age structure that is public so far, with the UN's
 within-group shape; detailed single-age census tables will refine it. Migration is
 treated as a central scenario, and given how volatile it is for The Gambia, scenario
-analysis is a priority.
+analysis is a priority. The census count is taken as exact. Both choices leave out
+uncertainty, so the population range is probably still too narrow.
 
 ## 7. Conclusion
 
 On open, reproducible data, and using the methods the UN itself trusts, this
 project produces the first independent, uncertainty-aware population projection for
-The Gambia built on the 2024 census. It puts the country at 4.66 million by 2074
-(range 4.35 to 4.98 million), meaningfully below the figure in circulation once the
-census is taken into account, while heading into a demographic-dividend window that
+The Gambia built on the 2024 census. Its central figure is 4.66 million by 2074
+(95% range 3.10 to 7.38 million), about 0.7 million below the UN's central figure, with the
+country heading into a demographic-dividend window that
 is also the run-up to an ageing society.
 
 ## References

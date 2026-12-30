@@ -59,6 +59,10 @@ FILES = {
     # UN projected population by single age & sex (medium) - benchmark for our
     # own projection.
     "population_projection": ["popFprojMed.txt", "popMprojMed.txt"],
+    # UN 80/95% bounds for total population - benchmark for our interval.
+    "population_bounds": [
+        "popproj80l.txt", "popproj80u.txt", "popproj95l.txt", "popproj95u.txt",
+    ],
     # Counts / crude rates for cross-checks.
     "counts": ["deaths.txt", "births.txt", "cdr.txt", "cbr.txt"],
 }

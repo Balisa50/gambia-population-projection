@@ -314,6 +314,46 @@
       "sha256": "3fee6467e8144fa837ccada082b4d8fb69805ffb35d641e049c503c9225525bd",
       "bytes": 919,
       "group": "counts"
+    },
+    {
+      "file": "popproj80l.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2024/2da7768ae64fc74105d3f9e98f9a74d37b62f99a/data-raw/popproj80l.txt",
+      "saved_as": "popproj80l_GMB.tsv",
+      "n_data_rows": 1,
+      "n_columns": 79,
+      "sha256": "764d5880c283b69a221b747c5a104d1b43c55d2437de663def51ea220d3708e5",
+      "bytes": 1105,
+      "group": "population_bounds"
+    },
+    {
+      "file": "popproj80u.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2024/2da7768ae64fc74105d3f9e98f9a74d37b62f99a/data-raw/popproj80u.txt",
+      "saved_as": "popproj80u_GMB.tsv",
+      "n_data_rows": 1,
+      "n_columns": 79,
+      "sha256": "ec3a654c7c279735b952d9f34b3643daaff9e9b4c4209dd88e62e78b9f1cc03f",
+      "bytes": 1100,
+      "group": "population_bounds"
+    },
+    {
+      "file": "popproj95l.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2024/2da7768ae64fc74105d3f9e98f9a74d37b62f99a/data-raw/popproj95l.txt",
+      "saved_as": "popproj95l_GMB.tsv",
+      "n_data_rows": 1,
+      "n_columns": 79,
+      "sha256": "c59e3339b121961e5c55471583b95ba10aa5dbc6da98bedfc2add5dd141cf254",
+      "bytes": 1101,
+      "group": "population_bounds"
+    },
+    {
+      "file": "popproj95u.txt",
+      "url": "https://raw.githubusercontent.com/PPgp/wpp2024/2da7768ae64fc74105d3f9e98f9a74d37b62f99a/data-raw/popproj95u.txt",
+      "saved_as": "popproj95u_GMB.tsv",
+      "n_data_rows": 1,
+      "n_columns": 79,
+      "sha256": "0a23f25cb0f63ba6a75b3ef7a26a1a545597b7ab2dda6ee529dedbc1f7d11e2e",
+      "bytes": 1127,
+      "group": "population_bounds"
     }
   ]
 }

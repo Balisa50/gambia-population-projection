@@ -30,8 +30,10 @@ is limited, and how much does the answer depend on the method chosen?
 1. **The UN estimate is about 13% above the census count.** The UN puts The
    Gambia at 2.73M in 2023; the 2024 census counted about 2.42M. The UN figures
    were finalised before the census and include an upward adjustment for
-   under-counting. Re-basing on the census brings the 2074 projection from
-   5.35M to **4.66M** (95% range 4.35 to 4.98M).
+   under-counting. Re-basing on the census
+   brings the central 2074 projection from 5.35M to **4.66M**. The 95% range is
+   3.10 to 7.38M, so the UN figure is inside it. Most of that width comes from
+   not knowing future birth rates.
 2. **Mortality has improved substantially, and the backtest suggests the model tracks it.** Life expectancy
    rose from 31 years in 1950 to 66 in 2023. Trained only on data up to 2010, the
    model predicted 2011 to 2023 with about 0.65 years of error.
@@ -93,6 +95,7 @@ python src/bayes_leecarter.py        # Bayesian model (PyMC)
 python src/coherent.py               # Li-Lee coherent model
 python src/projection.py             # engine, validated against the UN
 python src/independent_projection.py # the headline: census-based projection
+python src/interval_check.py         # is the population range sensible? (against the UN's)
 python src/validation.py             # validation summary
 
 python src/fetch_revisions.py            # earlier WPP revisions (2022, 2019)

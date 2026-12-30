@@ -92,8 +92,8 @@ In a 29-year backtest, 95\% Lee--Carter intervals covered 73\% of years on avera
 even in countries with registration, which suggests that narrow intervals are not
 specific to reconstructed data.
 Separately, re-basing a validated cohort-component projection on the 2024 census
-lowers the projected 2074 population from 5.35 to 4.66 million (95\% interval
-4.35 to 4.98 million).
+gives a central population of 4.66 million in 2074, against 5.35 million in the UN medium
+projection. The 95\% interval, 3.10 to 7.38 million, is wide enough to include the UN figure.
 \end{abstract}
 
 \vspace{0.5em}
@@ -293,8 +293,15 @@ the country cannot drift indefinitely from its neighbours.
 A single-age, two-sex Leslie projection. Survivorship comes from the forecast
 life tables and fertility from the total fertility rate combined with the age
 pattern of childbearing, together with the sex ratio at birth and net migration.
-Credible intervals come from 1{,}000 simulations propagating our mortality
-uncertainty together with the UN fertility uncertainty.
+The central path uses the median fertility and mortality forecasts. Intervals come from
+1{,}000 simulations that combine our mortality uncertainty with the UN fertility
+uncertainty.
+
+The UN publishes a 95\% range for fertility in each year but not how long a high or low
+rate lasts, and this choice sets the width of the population interval. Each simulated
+future here keeps its position within the UN range throughout. Section~\ref{sec:projection}
+checks that choice against the UN interval. Migration follows the UN median, and the
+census count is taken as exact.
 
 \section{Results}
 \label{sec:results}
@@ -690,8 +697,10 @@ Year & This engine & WPP 2024 & Difference \\
 \subsection{Census-based projection}
 \label{sec:projection}
 Table~\ref{tab:proj} reports the projection re-based on the 2024 census and
-driven by our mortality uncertainty. Re-basing lowers the 2074 figure by
-approximately 0.7 million relative to the UN medium variant.
+driven by our mortality forecast. The central 2074 figure is approximately 0.7 million
+below the UN medium variant. The interval is wide, and the UN figure lies inside it: 28\%
+of the simulated futures end at or above 5.35 million. Almost all of the width comes from
+fertility. With fertility held at its median the interval is only 4.53 to 4.77 million.
 
 \begin{table}[H]
 \centering
@@ -699,19 +708,42 @@ approximately 0.7 million relative to the UN medium variant.
 \label{tab:proj}
 \begin{tabular}{lccc}
 \toprule
-Year & Median & 95\% interval & UN medium \\
+Year & Central & 95\% interval & UN medium \\
 \midrule
-2050 & 3.74M & 3.59--3.90M & 4.33M \\
-2074 & 4.66M & 4.35--4.98M & 5.35M \\
+2050 & 3.74M & 3.07--4.61M & 4.33M \\
+2074 & 4.66M & 3.10--7.38M & 5.35M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check the interval, we ran the engine from the UN's own 2023 population, varying only
+fertility, and compared the result with the interval the UN publishes
+(Table~\ref{tab:intervalcheck}). Fertility that keeps its position gives the closest match.
+Drawing a new value every year lets high and low years cancel, and gives an interval about
+one eighth as wide as the UN's.
+
+\begin{table}[H]
+\centering
+\caption{95\% intervals for the 2074 population from the UN starting population, by how
+long a high or low fertility rate lasts.}
+\label{tab:intervalcheck}
+\begin{tabular}{lc}
+\toprule
+Fertility & 95\% interval \\
+\midrule
+New draw every year & 5.11--5.84M \\
+Autoregressive, coefficient 0.98 & 3.66--8.10M \\
+Same position throughout (used here) & 3.44--8.61M \\
+UN WPP 2024, published & 3.30--9.16M \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Age structure}
-The total dependency ratio falls from 77 per 100 working-age adults in 2023 to
-approximately 50 by 2074. Its composition changes substantially over the same
-period: child dependency falls from 71.7 to 31.8, while old-age dependency more
-than triples, from 5.4 to 17.8.
+In the central projection the total dependency ratio falls from 77 per 100 working-age adults in 2023 to approximately 50 by 2074. Its composition changes substantially over the same
+period: child dependency falls from 71.7 to 31.9, while old-age dependency more than triples, from
+5.4 to 17.8. The 95\% intervals for 2074 are 43 to 64 for the total, 18 to 52 for children
+and 12 to 26 for older people.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -768,8 +800,7 @@ $\sigma$ nearly disappeared once expressed as an interval for life expectancy.
 
 For The Gambia specifically, the projection has two consequences for planning.
 The population will continue to grow substantially, but plans calibrated to UN
-figures are working from a base approximately 13\% above the census count and a 2074 total
-approximately 0.7 million higher. At the same time the country is entering a
+figures are working from a base approximately 13\% above the census count and a central 2074 total approximately 0.7 million higher. The range around that total is wide, mostly because future fertility is uncertain, so plans should not rest on a single figure. At the same time the country is entering a
 period of falling total dependency, while old-age dependency triples against
 pension and geriatric care capacity that is currently minimal.
 
@@ -786,9 +817,7 @@ inherit their assumptions. Comparison against the Farafenni and Basse
 surveillance life tables, and against Global Burden of Disease estimates,
 requires manual extraction and has not been completed. The census base uses the
 published broad age structure combined with the UN within-group shape; detailed
-single-age census tables would refine it. Migration is treated as a central
-scenario, which is a strong assumption for The Gambia given its volatility, and
-scenario analysis is a priority for revision. The country comparison in
+single-age census tables would refine it. The census count is treated as exact, although the true population may be higher (Section~\ref{sec:censusgap}). Migration is treated as a central scenario, which is a strong assumption for The Gambia given its volatility, and scenario analysis is a priority for revision. Both choices leave out uncertainty, so the population interval is probably still too narrow. The country comparison in
 Section~\ref{sec:volatility} is observational and its limitations are set out in
 that section and in the discussion.
 
@@ -818,9 +847,7 @@ The practical consequence is that Lee--Carter intervals need a backtest at a
 relevant horizon before they are relied on, for registered and reconstructed
 series alike. Whether the narrow intervals or the wide ones
 are better calibrated for The Gambia remains open. For The Gambia specifically, re-basing a
-validated cohort-component projection on the 2024 census lowers the projected
-2074 population from 5.35 to 4.66 million, with a 95\% interval of 4.35 to 4.98
-million.
+validated cohort-component projection on the 2024 census gives a central 2074 population of 4.66 million against the UN figure of 5.35 million, with a 95\% interval of 3.10 to 7.38 million that includes it.
 
 \section{Reproducibility}
 \label{sec:repro}
