@@ -126,9 +126,10 @@ Forecast life expectancy in 2074, by method:
 | UN WPP (hierarchical Bayesian) | 73.2 | 63.5 to 83.4 |
 
 All three of my models agree closely on the middle value, around 75, but produce
-ranges about two to five years wide. The UN's range is about 20 years wide. Doubt
-about the long-run pace of mortality decline explains only about 14% of the
-difference. Most of it is already there in the first year of the forecast. Which
+ranges about two to five years wide. The UN's range is about 20 years wide. Part of the
+difference is that the pace of decline changed: it was 1.6 times as fast in 1990 to 2019 as in
+1950 to 1979. Allowing for that widens the 50-year range by about 43%, and the UN's is still about
+three times as wide. Most of the gap is already there in the first year of the forecast. Which
 width is right for The Gambia is still open; the working paper in `paper/` tests
 the possible reasons in thirty countries.
 
@@ -163,8 +164,9 @@ need for pension and health capacity that barely exists today.
 
 On the methods, three related models land on a narrow range for life expectancy,
 well inside the UN's. They may be too confident. In a 29-year backtest across
-thirty countries, 95% Lee-Carter ranges covered only 73% of years on average where
-deaths are registered, and 51% where they are not.
+thirty countries, 95% Lee-Carter ranges covered 73% of years on average where
+deaths are registered, and 51% where they are not. Starting from observed rates raises those to
+84% and 52%. Where deaths are registered, every miss was people living longer than the range allowed.
 
 ## 6. Limitations
 

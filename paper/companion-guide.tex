@@ -246,9 +246,9 @@ PyMC.
 \term{$\hat{R}$ (R-hat)}
 The standard check that MCMC actually worked. You run several independent chains
 and compare the variation within each chain to the variation between chains. If
-they agree, $\hat{R}$ is close to 1. Anything above about 1.01 means the chains
-have not settled and the results cannot be trusted. Ours is 1.010 at worst,
-which is acceptable.
+they agree, $\hat{R}$ is close to 1. The usual standard is to stay below 1.01. Ours is between 1.01 and 1.02 at worst, so some
+parameters are slightly over it. The forecast itself hardly moves: doubling the number of
+draws changed no yearly value by more than 0.1 years.
 
 If someone asks whether your Bayesian model converged, this is the number they
 want.
@@ -417,14 +417,17 @@ estimated drift changes. Equal window lengths, so the estimates are comparable.
 
 \textbf{The result.} The drift moves from $-1.06$ to $-1.61$ per year, which
 looks like a lot. But the standard error on any single window's estimate is
-0.214, and the variation across windows has a standard deviation of 0.185. The
-ratio is 0.9. The movement is smaller than the noise. It is consistent with a
-constant drift plus sampling error.
+0.214, and the variation across windows has a standard deviation of 0.185. The ratio is 0.9, which looks like noise. That average is misleading, because the jump in
+mortality of 1981 and 1982 sits in six of the nine windows and inflates their standard
+errors. The first and last windows avoid it and do not overlap. Compared directly, the decline
+was 1.6 times as fast in 1990--2019 as in 1950--1979, a difference of five standard errors.
+Allowing for that widens our 50-year interval by about 43\%, and the UN's is still about three
+times as wide.
 
-\textbf{Verdict: wrong.}
+\textbf{Verdict: right in part.}
 
-This is a good example of why you check. The raw numbers looked convincing.
-Comparing them against their own standard errors showed there was nothing there.
+An earlier version of the paper called this one wrong, because it stopped at the average.
+Looking at each window separately showed the change.
 
 \subsection{Attempt 3: does the UN carry uncertainty about the long-run pace?}
 
@@ -490,7 +493,7 @@ against 3.85 without registration. But 79\% of that difference comes from the
 UN's intervals being wider in low life expectancy countries. Our own intervals
 are about equally wide in both groups, because a given change in $k_t$ moves life
 expectancy further when mortality is high. In a 29-year backtest our 95\%
-intervals covered only 73\% of years on average even with registration.
+intervals covered only 73\% of years on average even with registration, and 84\% when the forecast started from the observed rates. Every miss there was people living longer than the interval allowed.
 
 \textbf{Verdict: mostly no.} The $\sigma$ explanation is only partly supported.
 
@@ -531,13 +534,10 @@ what makes the intervals narrow."
 Left panel: the estimated drift for each 30-year fitting window, with error
 bars. Right panel: forecast $e_0$ from each window.
 
-\textbf{What to look for:} in the left panel, the dots move up and down, but the
-error bars on each dot are long enough to cover most of that movement. The
-movement is inside the noise.
+\textbf{What to look for:} in the left panel, the first dot and the last two have short error bars, and they sit at clearly different levels. The six in between have long bars because they contain 1981 and 1982.
 
-\textbf{What to say:} "The drift estimate changes depending on which thirty
-years you use, but not by more than its own uncertainty, so we cannot claim the
-trend is unstable."
+\textbf{What to say:} "The pace of improvement was faster after 1990 than before 1980. The average error hides that, because
+one jump in the early 1980s makes most of the bars long."
 
 \textbf{Warning.} The right panel is confounded and the caption says so. Each
 window forecasts to a different target year, so later windows naturally give
@@ -606,8 +606,11 @@ a minor contributor.
 \term{1.06$\times$} How much wider the interval gets if you propagate
 reconstruction uncertainty. Six percent, against a gap of four to eight times.
 
-\term{0.9$\times$} Drift variation across windows divided by the standard error
-within a window. Below 1 means the variation is smaller than the noise.
+\term{0.9$\times$} Drift variation across windows divided by the average standard error within a window. It
+looks like noise, but the average is inflated by 1981--82.
+
+\term{1.6 times and 43\%} The decline in 1990--2019 against 1950--1979, and how much wider the
+50-year interval gets if the pace is allowed to change.
 
 \term{4.1 at $h=1$} The UN interval is already 4.1 times wider one year out.
 This is why the long-run explanation can only be a small part, because a
@@ -686,7 +689,7 @@ figures are working from a base 13\% above the census count. And it demonstrates
 reconstructions can be substantially wrong in level while agreeing with each
 other, which is the point that makes the first null result interpretable.
 
-\subsection*{You reported two failed hypotheses. Why keep them in?}
+\subsection*{You reported explanations that failed or explained little. Why keep them in?}
 Because they show what was ruled out and how. The $\sigma$ explanation was then tested directly and mostly did not hold either, and the paper says so. It also stops a
 reviewer from asking whether we checked.
 
@@ -719,8 +722,8 @@ confidence; being caught by it does not.
         modelled rather than observed.
   \item Forecast intervals from standard models are about two to five years wide;
         the UN says twenty. That gap is the puzzle.
-  \item We eliminated reconstruction disagreement and unstable drift, and found
-        that uncertainty about the long-run pace accounts for only about a seventh.
+  \item We eliminated reconstruction disagreement. A change in the pace of improvement explains
+        part of the gap, and the UN interval is still about three times as wide after allowing for it.
   \item The next suspect was $\sigma$, the year-to-year volatility. Countries with registration have $\sigma$ around 2.95; those
         without, around 1.02. The Gambia is 1.02.
   \item The direct test shows that this mostly does not reach the intervals. Most of

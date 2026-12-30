@@ -30,6 +30,10 @@ Fit the identical model to rolling equal-length windows and compare:
 If the drift estimates vary by much more than their own standard errors, then
 the constant-drift assumption - not the data - is what collapses the interval.
 
+The average standard error is inflated by the jump of 1981-82, which sits in six of the
+nine windows, so the ratio printed here can hide a real change. pace_and_start.py compares
+the two windows that do not overlap and finds one.
+
 Run:  python src/drift_stability.py
 Out:  data/processed/drift_stability.csv
       figures/drift_stability.png
@@ -134,7 +138,7 @@ def _figure(df: pd.DataFrame) -> None:
     axs[1].set_xlabel("window end year")
     axs[1].set_ylabel("$e_0$ (years)")
 
-    f.suptitle("Drift by fitting window: movement is within sampling error")
+    f.suptitle("Drift by fitting window")
     f.tight_layout()
     f.savefig(FIG / "drift_stability.png", dpi=130)
     plt.close(f)
@@ -172,13 +176,12 @@ def main() -> None:
         print("error a single fit reports for it, so the constant-drift assumption")
         print("understates long-run uncertainty.")
     else:
-        print(f"Reading: NOT SUPPORTED. Drift variation across windows "
+        print(f"Reading: inconclusive on its own. Drift variation across windows "
               f"({s['drift_between_sd']:.3f})")
         print(f"is no larger than the standard error within a single window "
               f"({s['drift_mean_se']:.3f});")
-        print(f"the ratio is {s['regime_ratio']:.1f}x. The drift moves, but within "
-              f"sampling noise.")
-        print("Regime instability does not explain the narrow intervals either.")
+        print(f"the ratio is {s['regime_ratio']:.1f}x on the average standard error.")
+        print("The average is inflated by 1981-82; see pace_and_start.py, which finds a change.")
     print("Caveat: windows overlap, so these are not independent estimates, and")
     print("the ratio is descriptive, not a formal test.")
     print("=" * 68)

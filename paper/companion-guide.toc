@@ -6,12 +6,12 @@
 \contentsline {subsection}{\numberline {3.3}Attempt 2: is the constant-drift assumption to blame?}{7}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}Attempt 3: does the UN carry uncertainty about the long-run pace?}{7}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}What the shape told us}{7}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}The answer}{7}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.6}The answer}{8}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}The direct test: does small $\sigma $ explain the gap?}{8}{subsection.3.7}%
 \contentsline {subsection}{\numberline {3.8}Why the first test failed even though the intuition was right}{8}{subsection.3.8}%
 \contentsline {section}{\numberline {4}How to read each figure}{8}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Figure 1, reconstruction uncertainty}{8}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Figure 2, drift stability}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.2}Figure 2, drift stability}{9}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Figure 3, horizon divergence}{9}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Figure 4, volatility comparison}{9}{subsection.4.4}%
 \contentsline {section}{\numberline {5}How to read each number}{9}{section.5}%

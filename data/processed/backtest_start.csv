@@ -1,0 +1,31 @@
+country,group,covered_fitted,above_fitted,below_fitted,covered_observed,above_observed,below_observed
+Sweden,registration,0.8621,0.1379,0.0,1.0,0.0,0.0
+Japan,registration,0.931,0.069,0.0,1.0,0.0,0.0
+United Kingdom,registration,0.7241,0.2759,0.0,0.9655,0.0345,0.0
+Spain,registration,0.8621,0.1379,0.0,1.0,0.0,0.0
+France,registration,1.0,0.0,0.0,1.0,0.0,0.0
+Italy,registration,0.0,1.0,0.0,0.5862,0.4138,0.0
+Netherlands,registration,1.0,0.0,0.0,1.0,0.0,0.0
+Denmark,registration,0.4828,0.5172,0.0,0.5172,0.4828,0.0
+Finland,registration,1.0,0.0,0.0,1.0,0.0,0.0
+Norway,registration,0.0,1.0,0.0,0.069,0.931,0.0
+Switzerland,registration,1.0,0.0,0.0,1.0,0.0,0.0
+Australia,registration,1.0,0.0,0.0,1.0,0.0,0.0
+Canada,registration,1.0,0.0,0.0,1.0,0.0,0.0
+United States,registration,1.0,0.0,0.0,1.0,0.0,0.0
+New Zealand,registration,0.069,0.931,0.0,0.4138,0.5862,0.0
+Gambia,no registration,1.0,0.0,0.0,1.0,0.0,0.0
+Senegal,no registration,0.7241,0.0,0.2759,0.7931,0.0,0.2069
+Nigeria,no registration,1.0,0.0,0.0,1.0,0.0,0.0
+Mali,no registration,0.4483,0.5517,0.0,0.4828,0.5172,0.0
+Guinea,no registration,0.0,1.0,0.0,0.0345,0.9655,0.0
+Sierra Leone,no registration,0.3793,0.4828,0.1379,0.2069,0.4483,0.3448
+Burkina Faso,no registration,0.6897,0.3103,0.0,0.7241,0.0345,0.2414
+Ghana,no registration,0.7586,0.2414,0.0,0.7586,0.2414,0.0
+Kenya,no registration,0.4483,0.0,0.5517,0.4138,0.0,0.5862
+Tanzania,no registration,0.2759,0.5517,0.1724,0.2069,0.5172,0.2759
+Uganda,no registration,0.4138,0.5862,0.0,0.5172,0.4828,0.0
+Mozambique,no registration,0.0,1.0,0.0,0.4138,0.5862,0.0
+Niger,no registration,0.0,1.0,0.0,0.0,1.0,0.0
+Benin,no registration,0.5517,0.0,0.4483,0.6552,0.0,0.3448
+Togo,no registration,1.0,0.0,0.0,0.5862,0.0,0.4138
